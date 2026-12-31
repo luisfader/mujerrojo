@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Радио «Женщина в красном»</title>
 <meta name="description" content="Радио «Женщина в красном»: тринадцать песен Луиса Фадера, 24 часа.">
-<meta name="theme-color" content="#3a0813">
+<meta name="theme-color" content="#fdefeb">
 <meta property="og:title" content="Радио «Женщина в красном»">
 <meta property="og:description" content="Тринадцать песен Луиса Фадера, 24 часа.">
 <meta property="og:image" content="https://luisfader.github.io/mujerrojo/img/portada.jpg">
@@ -13,104 +13,98 @@
 <link rel="icon" href="img/petalo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/portada.jpg">
 <style>
-@font-face{font-family:Yeseva;src:url(fonts/yeseva-one-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap}
-@font-face{font-family:Yeseva;src:url(fonts/yeseva-one-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
-@font-face{font-family:Alegreya;src:url(fonts/alegreya-sans-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap}
-@font-face{font-family:Alegreya;src:url(fonts/alegreya-sans-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
-@font-face{font-family:Alegreya;font-weight:700;src:url(fonts/alegreya-sans-cyrillic-700-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap}
-@font-face{font-family:Alegreya;font-weight:700;src:url(fonts/alegreya-sans-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+@font-face{font-family:"Great Vibes";font-weight:400;src:url(fonts/great-vibes-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap}
+@font-face{font-family:"Great Vibes";font-weight:400;src:url(fonts/great-vibes-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+@font-face{font-family:"Nunito";font-weight:400;src:url(fonts/nunito-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap}
+@font-face{font-family:"Nunito";font-weight:400;src:url(fonts/nunito-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+@font-face{font-family:"Nunito";font-weight:700;src:url(fonts/nunito-cyrillic-700-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap}
+@font-face{font-family:"Nunito";font-weight:700;src:url(fonts/nunito-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
 
-:root{--vino:#3a0813;--rojo:#d9202e;--crema:#fbf3da;--tinta:#140a0c;--verde:#5fc9bd;--rosa:#f0b9b4}
+:root{--fondo:#fdefeb;--rubor:#f8d5d1;--rojo:#cf2f45;--texto:#5a2430;--suave:#8d4c58;--papel:#fffaf7}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--vino);color:var(--crema);font:400 1.125rem/1.5 Alegreya,"Trebuchet MS",sans-serif;min-height:100vh;overflow-x:hidden}
+body{background:var(--fondo);color:var(--texto);font:400 1.0625rem/1.6 Nunito,"Segoe UI",sans-serif;min-height:100vh;overflow-x:hidden}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-button:focus-visible,input:focus-visible{outline:3px solid var(--crema);outline-offset:3px}
-h1,h2,h3,.tema{font-family:Yeseva,Georgia,serif;font-weight:400;text-wrap:balance}
-#nieve{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+button:focus-visible,input:focus-visible{outline:3px solid var(--rojo);outline-offset:3px}
+#nieve{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.pagina{position:relative;z-index:1}
+[hidden]{display:none!important}
+.manuscrita{font-family:"Great Vibes",cursive;font-weight:400;color:var(--rojo);text-wrap:balance}
 
-.pagina{max-width:1180px;margin:0 auto;padding:20px clamp(14px,3vw,32px) 48px}
-.idioma{display:flex;justify-content:flex-end;gap:4px;margin-bottom:10px}
-.idioma button{min-width:44px;min-height:44px;padding:0 12px;color:var(--rosa)}
-.idioma button[aria-pressed=true]{color:var(--crema);font-weight:700;text-decoration:underline;text-decoration-color:var(--rojo);text-decoration-thickness:3px;text-underline-offset:6px}
+.idioma{position:absolute;z-index:3;top:14px;right:14px;display:flex;background:rgba(255,250,247,.86);border-radius:99px;padding:3px}
+.idioma button{min-height:44px;padding:0 16px;border-radius:99px;font-size:.95rem}
+.idioma button[aria-pressed=true]{background:var(--rubor);font-weight:700}
 
-/* La página se arma como una historieta: viñetas con filo crema y línea de tinta */
-.vineta{border:5px solid var(--crema);outline:2px solid var(--tinta);outline-offset:-7px;position:relative;overflow:hidden;min-width:0}
-.vineta img{display:block;width:100%;height:100%;object-fit:cover}
-.arriba,.abajo{display:grid;gap:16px}
-.arriba{grid-template-areas:"titulo" "natalia" "radio"}
-.titulo{grid-area:titulo}
-.natalia{grid-area:natalia;aspect-ratio:5/4}
-.natalia img{object-position:50% 100%}
-.radio{grid-area:radio}
-h1{font-size:clamp(2.7rem,12vw,5.2rem);line-height:.98;color:#ff4a50}
-.titulo p{margin-top:12px;max-width:34em;color:var(--crema)}
+/* Natalia se disuelve en el fondo, sin marco */
+.arriba{display:grid}
+.natalia img{display:block;width:100%;height:min(112vw,58vh);object-fit:cover;object-position:50% 45%;
+ -webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+.lado{padding:0 18px;margin-top:-58px;position:relative;text-align:center}
+h1{font-size:clamp(3.5rem,16.5vw,6.6rem);line-height:.95;padding:.08em 0}
+.bajada{max-width:25em;margin:6px auto 0;color:var(--suave);text-wrap:balance}
 
-.radio{background:var(--verde);color:var(--tinta);padding:24px clamp(18px,3vw,30px) 26px;display:flex;flex-direction:column;justify-content:center;
- background-image:radial-gradient(rgba(20,10,12,.17) 1.1px,transparent 1.3px);background-size:7px 7px}
-.radio button:focus-visible,.radio input:focus-visible{outline-color:var(--tinta)}
-.estado{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font-weight:700}
-.estado span{display:flex;align-items:center;gap:9px}
-.punto{width:12px;height:12px;border-radius:50%;background:var(--rojo);border:2px solid var(--tinta);flex:none}
-.sonando .punto{animation:late 1.6s ease-in-out infinite}
-@keyframes late{50%{transform:scale(1.35)}}
-#volver{min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
-.ficha{display:grid;grid-template-columns:92px 1fr;gap:16px;align-items:center;margin:8px 0 16px}
-.ficha img{width:92px;height:92px;border:2px solid var(--tinta);display:block}
-.tema{font-size:clamp(1.45rem,5.4vw,2rem);line-height:1.12;overflow-wrap:anywhere}
-.ficha p{line-height:1.3;margin-top:4px}
-.linea{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;font-variant-numeric:tabular-nums}
+.radio{background:rgba(255,250,247,.9);border-radius:36px;box-shadow:0 22px 60px -18px rgba(190,70,85,.35);padding:20px 22px 24px;margin:24px auto 0;max-width:470px}
+.estado{min-height:44px;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;color:var(--suave);font-size:.95rem}
+#volver{min-height:44px;padding:0 16px;border-radius:99px;background:var(--rubor);color:var(--texto);font-weight:700}
+.corazon{display:block;width:150px;height:138px;margin:2px auto 0;position:relative;border-radius:60px}
+.corazon svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.corazon .c{fill:var(--rojo);filter:drop-shadow(0 12px 16px rgba(207,47,69,.35));transform-origin:50% 55%;transition:fill .2s}
+.corazon:hover .c{fill:#dc4258}
+.corazon .icono{fill:var(--papel)}
+.sonando .corazon .c{animation:latir 1.5s ease-in-out infinite}
+.cargando .corazon .icono{opacity:.45}
+@keyframes latir{0%,45%,100%{transform:scale(1)}14%{transform:scale(1.075)}26%{transform:scale(1.01)}34%{transform:scale(1.05)}}
+.mandos{display:flex;align-items:center;justify-content:center;gap:14px}
+.mandos .corazon{margin:0}
+.salto{width:52px;height:52px;border-radius:50%;background:var(--rubor);color:var(--rojo);display:grid;place-items:center}
+.salto svg{width:20px;height:20px}
+#rotulo{color:var(--suave);font-size:.95rem;margin-top:2px}
+.tema{font-weight:700;font-size:1.45rem;line-height:1.25;margin-top:10px;text-wrap:balance}
+#despues{color:var(--suave);font-size:.98rem;margin-top:2px}
+.linea{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin-top:12px;font-size:.9rem;color:var(--suave);font-variant-numeric:tabular-nums}
 input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:28px;background:none;cursor:pointer}
-input[type=range]::-webkit-slider-runnable-track{height:8px;border:2px solid var(--tinta);background:linear-gradient(90deg,var(--rojo) var(--v,0%),var(--crema) var(--v,0%))}
-input[type=range]::-moz-range-track{height:8px;border:2px solid var(--tinta);background:linear-gradient(90deg,var(--rojo) var(--v,0%),var(--crema) var(--v,0%));box-sizing:border-box}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;border-radius:50%;background:var(--crema);border:2px solid var(--tinta)}
-input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--crema);border:2px solid var(--tinta)}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:linear-gradient(90deg,var(--rojo) var(--v,0%),var(--rubor) var(--v,0%))}
+input[type=range]::-moz-range-track{height:6px;border-radius:9px;background:linear-gradient(90deg,var(--rojo) var(--v,0%),var(--rubor) var(--v,0%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-6px;border-radius:50%;background:var(--rojo);border:3px solid var(--papel);box-shadow:0 2px 6px rgba(150,40,55,.35)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--rojo);border:3px solid var(--papel)}
 input[type=range]:disabled{cursor:default}
 input[type=range]:disabled::-webkit-slider-thumb{visibility:hidden}
 input[type=range]:disabled::-moz-range-thumb{visibility:hidden}
-.mandos{display:flex;gap:10px;margin-top:14px}
-#play{flex:1;min-height:60px;padding:8px 18px;background:var(--rojo);color:#fff;font-weight:700;font-size:1.25rem;border:2px solid var(--tinta);box-shadow:4px 4px 0 var(--tinta)}
-#play:hover{background:#bd1623}
-#play:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--tinta)}
-.salto{width:60px;min-height:60px;border:2px solid var(--tinta);background:var(--crema);display:grid;place-items:center}
-.salto svg{width:24px;height:24px}
-.volumen{display:none;grid-template-columns:auto 1fr;gap:12px;align-items:center;margin-top:16px}
+.volumen{display:none;grid-template-columns:auto 1fr;gap:12px;align-items:center;font-size:.9rem;color:var(--suave)}
 @media(hover:hover) and (pointer:fine){.volumen{display:grid}}
-#aviso{margin-top:14px;line-height:1.35}
-[hidden]{display:none!important}
+#aviso{color:var(--suave);font-size:.95rem;line-height:1.45;margin-top:8px;text-wrap:balance}
+#aviso:empty{display:none}
 
-.abajo{margin-top:16px}
-.disco{background:var(--crema);color:var(--tinta);padding:22px clamp(10px,2.4vw,26px)}
-.disco h2,.disco>p{padding:0 10px}
-h2{font-size:clamp(1.7rem,5vw,2.3rem);line-height:1.1}
-.disco>p{margin:4px 0 12px}
+.abajo,.historia{max-width:1060px;margin:0 auto;padding:0 18px}
+.abajo{display:grid;gap:44px;margin-top:64px}
+h2{font-size:clamp(2.9rem,9vw,4rem);line-height:1.1}
+.disco>p{color:var(--suave);margin-bottom:14px}
 .disco ol{list-style:none}
-.disco li+li{border-top:1px solid #d9c9a4}
-.disco li button{width:100%;display:grid;grid-template-columns:1.8em 1fr auto;gap:10px;align-items:baseline;text-align:left;padding:10px;min-height:46px;font-variant-numeric:tabular-nums}
-.disco li button:hover{background:#f3e4bd}
-.disco li button:focus-visible{outline-color:var(--rojo);outline-offset:-3px}
-.disco li [data-t]{overflow-wrap:anywhere}
-.disco li button[aria-current=true]{background:var(--rojo);color:#fff;font-weight:700}
-.luis{aspect-ratio:3/4}
-.luis img{object-position:50% 0}
+.disco li button{width:100%;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;text-align:left;padding:11px 20px;min-height:48px;border-radius:26px;line-height:1.35;transition:background .2s}
+.disco li button span:last-child{color:var(--suave);font-size:.92rem;font-variant-numeric:tabular-nums}
+.disco li button:hover{background:rgba(255,250,247,.9)}
+.disco li button[aria-current=true]{background:var(--rubor);font-weight:700}
+.luis{align-self:center;justify-self:center;width:min(100%,370px)}
+.luis img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 0;border-radius:999px 999px 0 0;
+ -webkit-mask-image:linear-gradient(#000 68%,transparent);mask-image:linear-gradient(#000 68%,transparent)}
 
-.historia{margin-top:44px}
-.historia>div{display:grid;gap:24px;margin-top:18px}
-.historia h3{font-size:1.3rem;line-height:1.2;color:var(--rosa);margin-bottom:6px}
-.cierre{font-family:Yeseva,Georgia,serif;font-size:clamp(1.8rem,6vw,3.4rem);line-height:1.15;margin:56px 0 40px;text-align:center;text-wrap:balance}
-footer{color:var(--rosa);text-align:center;font-size:1rem}
+.historia{margin-top:72px}
+.historia>div{display:grid;gap:26px;margin-top:14px}
+.historia h3{font-size:1.15rem;line-height:1.3;color:var(--rojo);margin-bottom:4px;text-wrap:balance}
+.cierre{font-size:clamp(3rem,11vw,5.6rem);line-height:1.12;text-align:center;padding:84px 18px 64px;white-space:pre-line}
+footer{color:var(--suave);text-align:center;font-size:.95rem;padding:0 18px 36px}
 
-@media(min-width:620px){.historia>div{grid-template-columns:1fr 1fr}}
+@media(min-width:620px){.historia>div{grid-template-columns:1fr 1fr;gap:30px 48px}}
 @media(min-width:900px){
- .arriba{grid-template-columns:1.12fr 1fr;grid-template-rows:auto 1fr;grid-template-areas:"natalia titulo" "natalia radio";column-gap:28px}
- .natalia{aspect-ratio:auto;min-height:min(680px,calc(100vh - 110px))}
- h1{font-size:clamp(3.6rem,6.6vw,5.4rem)}
- .titulo{padding-bottom:6px}
- .abajo{grid-template-columns:1.6fr 1fr}
- .luis{aspect-ratio:auto}
- .luis img{position:absolute;inset:0}
- .historia>div{grid-template-columns:repeat(4,1fr);gap:28px}
+ .arriba{grid-template-columns:1.08fr 1fr;align-items:center;min-height:min(820px,100vh)}
+ .natalia{align-self:stretch}
+ .natalia img{height:100%;min-height:min(820px,100vh);object-position:58% 50%;
+  -webkit-mask-image:linear-gradient(90deg,#000 66%,transparent),linear-gradient(#000 74%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,#000 66%,transparent),linear-gradient(#000 74%,transparent);mask-composite:intersect}
+ .lado{margin:0;padding:56px 36px 20px 0}
+ h1{font-size:clamp(4.6rem,7.6vw,7rem);white-space:nowrap}
+ .abajo{grid-template-columns:1.35fr 1fr;gap:72px}
 }
-@media(prefers-reduced-motion:reduce){.sonando .punto{animation:none}}
+@media(prefers-reduced-motion:reduce){.sonando .corazon .c{animation:none}}
 </style>
 </head>
 <body>
@@ -123,47 +117,50 @@ footer{color:var(--rosa);text-align:center;font-size:1rem}
 
   <main>
     <div class="arriba">
-      <div class="titulo">
-        <h1 data-i="titulo">La Mujer de Rojo</h1>
-        <p data-i="bajada">El rojo del traje contra la nieve, el calor del samovar y las rosas que florecen en el invierno.</p>
-      </div>
-      <figure class="vineta natalia"><img src="img/natalia.jpg" width="891" height="946" alt="Natalia, de vestido rojo, lee un diccionario español-ruso en un sillón"></figure>
+      <figure class="natalia"><img src="img/natalia.jpg" width="891" height="946" alt="Natalia, de vestido rojo, lee un diccionario español-ruso en un sillón"></figure>
+      <div class="lado">
+        <h1 class="manuscrita" data-i="titulo">La mujer de rojo</h1>
+        <p class="bajada" data-i="bajada">El rojo del traje contra la nieve, el calor del samovar y las rosas que florecen en el invierno.</p>
 
-      <section class="vineta radio" id="radio" aria-label="Radio">
-        <div class="estado">
-          <span><i class="punto" id="punto"></i><b id="modo"></b></span>
-          <button id="volver" data-i="volver" hidden>Volver a la radio</button>
-        </div>
-        <div class="ficha">
-          <img src="img/portada.jpg" width="92" height="92" alt="">
-          <div><div class="tema" id="tema"></div><p id="despues"></p></div>
-        </div>
-        <div class="linea">
-          <span id="ahora">0:00</span>
-          <input type="range" id="barra" min="0" max="1000" value="0" disabled>
-          <span id="total">0:00</span>
-        </div>
-        <div class="mandos">
-          <button class="salto" id="prev" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h3v16H4zM21 4v16L8 12z"/></svg></button>
-          <button id="play"></button>
-          <button class="salto" id="next" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 4h3v16h-3zM3 4l13 8L3 20z"/></svg></button>
-        </div>
-        <label class="volumen"><span data-i="volumen">Volumen</span><input type="range" id="vol" min="0" max="100" value="90"></label>
-        <p id="aviso" role="status"></p>
-      </section>
+        <section class="radio" id="radio" aria-label="Radio">
+          <div class="estado">
+            <span id="modo"></span>
+            <button id="volver" data-i="volver" hidden>Volver a la radio</button>
+          </div>
+          <div class="mandos">
+            <button class="salto" id="prev" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 5h2.5v14H4zM20 5v14L8 12z"/></svg></button>
+            <button class="corazon" id="play"><svg viewBox="0 0 100 92" aria-hidden="true">
+              <path class="c" d="M50 88C20 66 4 49 4 28 4 13 15 4 27 4c10 0 18 5 23 14C55 9 63 4 73 4c12 0 23 9 23 24 0 21-16 38-46 60z"/>
+              <path class="icono" id="ic-play" d="M42 29.500c0-2 2-3.200 3.700-2.200l20 12.200c1.700 1 1.700 3.400 0 4.400l-20 12.200c-1.700 1-3.700-.2-3.700-2.200z"/>
+              <g class="icono" id="ic-pausa"><rect x="37" y="28" width="9" height="28" rx="4"/><rect x="54" y="28" width="9" height="28" rx="4"/></g>
+            </svg></button>
+            <button class="salto" id="next" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.500 5H20v14h-2.500zM4 5l12 7-12 7z"/></svg></button>
+          </div>
+          <p id="rotulo" aria-hidden="true"></p>
+          <div class="tema" id="tema"></div>
+          <p id="despues"></p>
+          <div class="linea">
+            <span id="ahora">0:00</span>
+            <input type="range" id="barra" min="0" max="1000" value="0" disabled>
+            <span id="total">0:00</span>
+          </div>
+          <label class="volumen"><span data-i="volumen">Volumen</span><input type="range" id="vol" min="0" max="100" value="90"></label>
+          <p id="aviso" role="status"></p>
+        </section>
+      </div>
     </div>
 
     <div class="abajo">
-      <section class="vineta disco">
-        <h2 data-i="canciones">Las canciones</h2>
+      <section class="disco">
+        <h2 class="manuscrita" data-i="canciones">Las canciones</h2>
         <p data-i="elegir">Tocá una para escucharla entera.</p>
         <ol id="lista"></ol>
       </section>
-      <figure class="vineta luis"><img src="img/luis.jpg" width="600" height="1010" loading="lazy" alt="Luis, de camisa negra, frente a una pared turquesa"></figure>
+      <figure class="luis"><img src="img/luis.jpg" width="600" height="1010" loading="lazy" alt="Luis, de camisa negra, frente a una pared rosada"></figure>
     </div>
 
     <section class="historia">
-      <h2 data-i="historia">La historia</h2>
+      <h2 class="manuscrita" data-i="historia">La historia</h2>
       <div>
         <article><h3 data-i="h1">La sonrisa inesperada</h3><p data-i="p1">Luis, el profesor argentino, conoce a Natali. El traje rojo contra la nieve del Norte. El comienzo de todo.</p></article>
         <article><h3 data-i="h2">La esfera de cristal</h3><p data-i="p2">La envidia de las estudiantes. El hechizo. Natali atrapada. Las palabras como única arma.</p></article>
@@ -171,7 +168,9 @@ footer{color:var(--rosa);text-align:center;font-size:1rem}
         <article><h3 data-i="h4">Natali y el monumento</h3><p data-i="p4">Años después. Las mujeres que se llaman Natali. Las rosas rojas en invierno.</p></article>
       </div>
     </section>
-    <p class="cierre" data-i="cierre">Te amo. En presente. Siempre en presente.</p>
+    <p class="cierre manuscrita" data-i="cierre">Te amo.
+En presente.
+Siempre en presente.</p>
   </main>
   <footer data-i="pie">Música e historia de Luis Fader</footer>
 </div>
@@ -204,7 +203,7 @@ const RU = {
   h2:"Стеклянная сфера", p2:"Зависть учениц. Заклятие. Наталья в плену. Слова — единственное оружие.",
   h3:"Поцелуй, растопивший зависть", p3:"Круг на снегу. Золотой свет. Миг, когда побеждает любовь.",
   h4:"Натальи и памятник", p4:"Годы спустя. Женщины по имени Наталья. Красные розы зимой.",
-  cierre:"Я люблю тебя. В настоящем времени. Всегда в настоящем.",
+  cierre:"Я люблю тебя.\nВ настоящем времени.\nВсегда в настоящем.",
   pie:"Музыка и история — Луис Фадер"
 };
 const ES = {};
@@ -303,7 +302,7 @@ function sesion(){
 const mmss = s => { s = Math.max(0,Math.floor(s||0)); return Math.floor(s/60) + ":" + String(s%60).padStart(2,"0") };
 TEMAS.forEach((t,i) => {
   const li = document.createElement("li");
-  li.innerHTML = `<button><span>${i+1}</span><span data-t></span><span>${mmss(t.d)}</span></button>`;
+  li.innerHTML = `<button><span data-t></span><span>${mmss(t.d)}</span></button>`;
   li.firstChild.onclick = () => { elegir(i); if (innerWidth < 900) $("radio").scrollIntoView({behavior:"smooth",block:"center"}) };
   $("lista").append(li);
 });
@@ -318,12 +317,13 @@ function tiempo(){
 }
 function pintar(){
   const v = VOZ[lang], suena = quiere && !cargando;
-  document.body.classList.toggle("sonando", suena);
+  document.body.classList.toggle("sonando", suena); document.body.classList.toggle("cargando", cargando);
   $("modo").textContent = vivo ? v.vivo : v.disco;
-  $("punto").hidden = !vivo;
   $("tema").textContent = TEMAS[actual][lang];
   $("despues").textContent = v.sigue + TEMAS[sigue][lang];
-  $("play").textContent = quiere ? (cargando ? v.cargando : v.pausa) : vivo ? v.encender : v.escuchar;
+  const rot = quiere ? (cargando ? v.cargando : v.pausa) : vivo ? v.encender : v.escuchar;
+  $("rotulo").textContent = rot; $("play").setAttribute("aria-label", rot);
+  $("ic-play").style.display = quiere ? "none" : ""; $("ic-pausa").style.display = quiere ? "" : "none";
   $("volver").hidden = vivo; $("prev").hidden = $("next").hidden = vivo;
   $("prev").setAttribute("aria-label", v.prev); $("next").setAttribute("aria-label", v.next);
   $("barra").disabled = vivo; $("barra").setAttribute("aria-label", v.barra);
@@ -341,7 +341,7 @@ function idioma(l){
   document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
   document.title = l === "ru" ? "Радио «Женщина в красном»" : "La Mujer de Rojo Radio";
   document.querySelector(".natalia img").alt = l === "ru" ? "Наталья в красном платье читает испано-русский словарь в кресле" : "Natalia, de vestido rojo, lee un diccionario español-ruso en un sillón";
-  document.querySelector(".luis img").alt = l === "ru" ? "Луис в чёрной рубашке у бирюзовой стены" : "Luis, de camisa negra, frente a una pared turquesa";
+  document.querySelector(".luis img").alt = l === "ru" ? "Луис в чёрной рубашке у розовой стены" : "Luis, de camisa negra, frente a una pared rosada";
   if (cargada >= 0) sesion();
   pintar();
 }
@@ -360,27 +360,29 @@ pintaVol();
 idioma(lang);
 setInterval(tiempo, 500);
 
-// ---------- Nieve que se vuelve pétalos cuando suena la música ----------
+// ---------- Pétalos: unos pocos siempre, más cuando suena la música ----------
 (() => {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const c = $("nieve"), x = c.getContext("2d"); let W, H, copos = [], antes = 0, rosa = 0;
-  const nuevo = y => ({x:Math.random()*W, y, r:1+Math.random()*2.2, v:14+Math.random()*26, f:Math.random()*6.3, giro:Math.random()*6.3, u:Math.random()});
+  const c = $("nieve"), x = c.getContext("2d"), TONOS = ["#f3b4b4","#efa0a6","#f7c9c4","#e88791"];
+  let W, H, ps = [], antes = 0, fuerza = 0;
+  const nuevo = y => ({x:Math.random()*W, y, s:5+Math.random()*7, v:16+Math.random()*20, f:Math.random()*6.3, g:Math.random()*6.3, u:Math.random(), t:TONOS[Math.random()*4|0], a:0});
   function medir(){ const k = Math.min(devicePixelRatio||1,2); W = innerWidth; H = innerHeight; c.width = W*k; c.height = H*k; x.setTransform(k,0,0,k,0,0);
-    copos = Array.from({length:Math.min(60,Math.round(W/20))}, () => nuevo(Math.random()*H)) }
+    ps = Array.from({length:Math.max(18,Math.min(44,Math.round(W/30)))}, () => nuevo(Math.random()*H)) }
   let ancho = innerWidth; medir(); addEventListener("resize", () => { if (innerWidth !== ancho || innerHeight > H) { ancho = innerWidth; medir() } });
   function paso(t){
     const dt = Math.min(.05,(t-antes)/1000); antes = t;
     const meta = document.body.classList.contains("sonando") ? 1 : 0;
-    rosa += Math.sign(meta-rosa) * Math.min(Math.abs(meta-rosa), dt/3);
+    fuerza += Math.sign(meta-fuerza) * Math.min(Math.abs(meta-fuerza), dt/3);
     x.clearRect(0,0,W,H);
-    copos.forEach((p,i) => {
-      p.y += p.v*dt; p.x += Math.sin(t/1400+p.f)*12*dt; p.giro += dt*.8;
-      if (p.y > H+12) copos[i] = p = nuevo(-12);
-      if (p.u < rosa*.6) {           // pétalo
-        x.save(); x.translate(p.x,p.y); x.rotate(p.giro); x.scale(1, .45+.45*Math.abs(Math.sin(p.giro*1.3)));
-        const s = p.r*2.6; x.beginPath(); x.moveTo(0,-s); x.bezierCurveTo(s*1.3,-s*.6,s*.9,s,0,s*1.2); x.bezierCurveTo(-s*.9,s,-s*1.3,-s*.6,0,-s);
-        x.fillStyle = "#e5232f"; x.fill(); x.strokeStyle = "rgba(20,10,12,.55)"; x.lineWidth = .8; x.stroke(); x.restore();
-      } else { x.beginPath(); x.arc(p.x,p.y,p.r,0,6.3); x.fillStyle = "rgba(255,255,255,.75)"; x.fill() }
+    ps.forEach((p,i) => {
+      p.y += p.v*dt; p.x += Math.sin(t/1700+p.f)*16*dt; p.g += dt*.6;
+      if (p.y > H+20) { const a = p.a; p = ps[i] = nuevo(-20); p.a = a }
+      const ver = p.u < .3 + .7*fuerza ? .75 : 0;
+      p.a += (ver-p.a) * Math.min(1,dt*1.5);
+      if (p.a < .02) return;
+      x.save(); x.globalAlpha = p.a; x.translate(p.x,p.y); x.rotate(p.g); x.scale(1, .5+.4*Math.abs(Math.sin(p.g*1.2)));
+      const s = p.s; x.beginPath(); x.moveTo(0,-s); x.bezierCurveTo(s*1.2,-s*.9,s*1.05,s*.7,0,s*1.25); x.bezierCurveTo(-s*1.05,s*.7,-s*1.2,-s*.9,0,-s);
+      x.fillStyle = p.t; x.fill(); x.restore();
     });
     requestAnimationFrame(paso);
   }
