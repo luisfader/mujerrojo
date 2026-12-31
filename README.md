@@ -1,18 +1,17 @@
 # La Mujer de Rojo Radio
 
-Radio en vivo inspirada en la novela *Женщина в красном* (*La mujer de rojo*) de Robert Fader / Luis Fader.
+Radio inspirada en la novela *Женщина в красном* (*La mujer de rojo*) de Luis Fader.
+Sitio: https://luisfader.github.io/mujerrojo/
 
-Música continua 24 horas y podcasts basados en la historia de Luis y Natali.
+- `index.html`: la página completa (radio en vivo, lista de canciones, español y ruso).
+- `audio/`: las 13 canciones del disco.
+- `img/`: ilustraciones de Natalia y Luis, y la portada del disco.
 
-## Sitio
+## Cómo funciona la radio
 
-Para publicar con GitHub Pages:
-1. Andá a Settings → Pages
-2. Source: Deploy from a branch
-3. Branch: main / root
+La programación sale del reloj: todos los que la encienden al mismo tiempo escuchan la misma canción en el mismo punto.
 
-El sitio quedará en: https://luisfader.github.io/mujerrojo/
+## Agregar o sacar una canción
 
-## Contenido
-
-- `index.html`: Reproductor de radio principal con música continua y sección de podcasts
+Poné el mp3 en `audio/` y agregá (o borrá) su línea en la lista `TEMAS` de `index.html`.
+`d` es la duración exacta en segundos.

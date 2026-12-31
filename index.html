@@ -1,199 +1,391 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>La Mujer de Rojo Radio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --rojo: #c41e3a;
-      --rojo-oscuro: #8b1428;
-      --nieve: #f5f5f7;
-      --fondo: #0c0e14;
-      --texto: #e8e6e3;
-      --acento: #d4af37;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: var(--fondo);
-      color: var(--texto);
-      font-family: 'Inter', sans-serif;
-      min-height: 100vh;
-      background-image: radial-gradient(ellipse at top, #1a1520 0%, var(--fondo) 70%);
-    }
-    header {
-      text-align: center;
-      padding: 3rem 1rem 2rem;
-      border-bottom: 1px solid rgba(196, 30, 58, 0.3);
-    }
-    h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2.5rem, 6vw, 4.5rem);
-      font-weight: 700;
-      color: var(--rojo);
-      letter-spacing: -0.02em;
-      text-shadow: 0 0 40px rgba(196, 30, 58, 0.4);
-    }
-    .subtitulo {
-      font-style: italic;
-      font-size: 1.2rem;
-      color: var(--acento);
-      margin-top: 0.5rem;
-      font-family: 'Playfair Display', serif;
-    }
-    .descripcion {
-      max-width: 680px;
-      margin: 1.5rem auto 0;
-      line-height: 1.6;
-      color: #b0aea8;
-      font-size: 1.05rem;
-    }
-    main { max-width: 900px; margin: 0 auto; padding: 2rem 1rem 4rem; }
-    .player-box {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(196, 30, 58, 0.4);
-      border-radius: 16px;
-      padding: 2rem;
-      text-align: center;
-      margin-bottom: 3rem;
-      box-shadow: 0 10px 40px rgba(196, 30, 58, 0.1);
-    }
-    audio {
-      width: 100%;
-      max-width: 500px;
-      margin: 1rem 0;
-    }
-    .status {
-      font-size: 0.9rem;
-      color: var(--acento);
-      margin-top: 0.5rem;
-      letter-spacing: 0.1em;
-    }
-    h2 {
-      font-family: 'Playfair Display', serif;
-      color: var(--rojo);
-      margin: 2rem 0 1rem;
-      font-size: 2rem;
-    }
-    .podcasts {
-      display: grid;
-      gap: 1.2rem;
-    }
-    .podcast {
-      background: rgba(255,255,255,0.02);
-      border-left: 3px solid var(--rojo);
-      padding: 1.2rem 1.4rem;
-      border-radius: 0 8px 8px 0;
-    }
-    .podcast h3 {
-      font-family: 'Playfair Display', serif;
-      margin-bottom: 0.4rem;
-      color: var(--nieve);
-    }
-    .podcast p {
-      color: #a0a0a0;
-      font-size: 0.95rem;
-      line-height: 1.5;
-    }
-    footer {
-      text-align: center;
-      padding: 2rem;
-      color: #666;
-      font-size: 0.85rem;
-      border-top: 1px solid rgba(255,255,255,0.05);
-    }
-    .live-dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      background: #e74c3c;
-      border-radius: 50%;
-      margin-right: 6px;
-      animation: pulse 1.5s infinite;
-    }
-    @keyframes pulse {
-      0% { opacity: 1; }
-      50% { opacity: 0.4; }
-      100% { opacity: 1; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Радио «Женщина в красном»</title>
+<meta name="description" content="Радио «Женщина в красном»: тринадцать песен Луиса Фадера, 24 часа.">
+<meta name="theme-color" content="#3a0813">
+<meta property="og:title" content="Радио «Женщина в красном»">
+<meta property="og:description" content="Тринадцать песен Луиса Фадера, 24 часа.">
+<meta property="og:image" content="https://luisfader.github.io/mujerrojo/img/portada.jpg">
+<meta property="og:url" content="https://luisfader.github.io/mujerrojo/">
+<link rel="icon" href="img/petalo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/portada.jpg">
+<style>
+@font-face{font-family:Yeseva;src:url(fonts/yeseva-one-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap}
+@font-face{font-family:Yeseva;src:url(fonts/yeseva-one-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+@font-face{font-family:Alegreya;src:url(fonts/alegreya-sans-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap}
+@font-face{font-family:Alegreya;src:url(fonts/alegreya-sans-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+@font-face{font-family:Alegreya;font-weight:700;src:url(fonts/alegreya-sans-cyrillic-700-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap}
+@font-face{font-family:Alegreya;font-weight:700;src:url(fonts/alegreya-sans-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+
+:root{--vino:#3a0813;--rojo:#d9202e;--crema:#fbf3da;--tinta:#140a0c;--verde:#5fc9bd;--rosa:#f0b9b4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--vino);color:var(--crema);font:400 1.125rem/1.5 Alegreya,"Trebuchet MS",sans-serif;min-height:100vh;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--crema);outline-offset:3px}
+h1,h2,h3,.tema{font-family:Yeseva,Georgia,serif;font-weight:400;text-wrap:balance}
+#nieve{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+
+.pagina{max-width:1180px;margin:0 auto;padding:20px clamp(14px,3vw,32px) 48px}
+.idioma{display:flex;justify-content:flex-end;gap:4px;margin-bottom:10px}
+.idioma button{min-width:44px;min-height:44px;padding:0 12px;color:var(--rosa)}
+.idioma button[aria-pressed=true]{color:var(--crema);font-weight:700;text-decoration:underline;text-decoration-color:var(--rojo);text-decoration-thickness:3px;text-underline-offset:6px}
+
+/* La página se arma como una historieta: viñetas con filo crema y línea de tinta */
+.vineta{border:5px solid var(--crema);outline:2px solid var(--tinta);outline-offset:-7px;position:relative;overflow:hidden;min-width:0}
+.vineta img{display:block;width:100%;height:100%;object-fit:cover}
+.arriba,.abajo{display:grid;gap:16px}
+.arriba{grid-template-areas:"titulo" "natalia" "radio"}
+.titulo{grid-area:titulo}
+.natalia{grid-area:natalia;aspect-ratio:5/4}
+.natalia img{object-position:50% 100%}
+.radio{grid-area:radio}
+h1{font-size:clamp(2.7rem,12vw,5.2rem);line-height:.98;color:#ff4a50}
+.titulo p{margin-top:12px;max-width:34em;color:var(--crema)}
+
+.radio{background:var(--verde);color:var(--tinta);padding:24px clamp(18px,3vw,30px) 26px;display:flex;flex-direction:column;justify-content:center;
+ background-image:radial-gradient(rgba(20,10,12,.17) 1.1px,transparent 1.3px);background-size:7px 7px}
+.radio button:focus-visible,.radio input:focus-visible{outline-color:var(--tinta)}
+.estado{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font-weight:700}
+.estado span{display:flex;align-items:center;gap:9px}
+.punto{width:12px;height:12px;border-radius:50%;background:var(--rojo);border:2px solid var(--tinta);flex:none}
+.sonando .punto{animation:late 1.6s ease-in-out infinite}
+@keyframes late{50%{transform:scale(1.35)}}
+#volver{min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.ficha{display:grid;grid-template-columns:92px 1fr;gap:16px;align-items:center;margin:8px 0 16px}
+.ficha img{width:92px;height:92px;border:2px solid var(--tinta);display:block}
+.tema{font-size:clamp(1.45rem,5.4vw,2rem);line-height:1.12;overflow-wrap:anywhere}
+.ficha p{line-height:1.3;margin-top:4px}
+.linea{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;font-variant-numeric:tabular-nums}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:28px;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border:2px solid var(--tinta);background:linear-gradient(90deg,var(--rojo) var(--v,0%),var(--crema) var(--v,0%))}
+input[type=range]::-moz-range-track{height:8px;border:2px solid var(--tinta);background:linear-gradient(90deg,var(--rojo) var(--v,0%),var(--crema) var(--v,0%));box-sizing:border-box}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;border-radius:50%;background:var(--crema);border:2px solid var(--tinta)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--crema);border:2px solid var(--tinta)}
+input[type=range]:disabled{cursor:default}
+input[type=range]:disabled::-webkit-slider-thumb{visibility:hidden}
+input[type=range]:disabled::-moz-range-thumb{visibility:hidden}
+.mandos{display:flex;gap:10px;margin-top:14px}
+#play{flex:1;min-height:60px;padding:8px 18px;background:var(--rojo);color:#fff;font-weight:700;font-size:1.25rem;border:2px solid var(--tinta);box-shadow:4px 4px 0 var(--tinta)}
+#play:hover{background:#bd1623}
+#play:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--tinta)}
+.salto{width:60px;min-height:60px;border:2px solid var(--tinta);background:var(--crema);display:grid;place-items:center}
+.salto svg{width:24px;height:24px}
+.volumen{display:none;grid-template-columns:auto 1fr;gap:12px;align-items:center;margin-top:16px}
+@media(hover:hover) and (pointer:fine){.volumen{display:grid}}
+#aviso{margin-top:14px;line-height:1.35}
+[hidden]{display:none!important}
+
+.abajo{margin-top:16px}
+.disco{background:var(--crema);color:var(--tinta);padding:22px clamp(10px,2.4vw,26px)}
+.disco h2,.disco>p{padding:0 10px}
+h2{font-size:clamp(1.7rem,5vw,2.3rem);line-height:1.1}
+.disco>p{margin:4px 0 12px}
+.disco ol{list-style:none}
+.disco li+li{border-top:1px solid #d9c9a4}
+.disco li button{width:100%;display:grid;grid-template-columns:1.8em 1fr auto;gap:10px;align-items:baseline;text-align:left;padding:10px;min-height:46px;font-variant-numeric:tabular-nums}
+.disco li button:hover{background:#f3e4bd}
+.disco li button:focus-visible{outline-color:var(--rojo);outline-offset:-3px}
+.disco li [data-t]{overflow-wrap:anywhere}
+.disco li button[aria-current=true]{background:var(--rojo);color:#fff;font-weight:700}
+.luis{aspect-ratio:3/4}
+.luis img{object-position:50% 0}
+
+.historia{margin-top:44px}
+.historia>div{display:grid;gap:24px;margin-top:18px}
+.historia h3{font-size:1.3rem;line-height:1.2;color:var(--rosa);margin-bottom:6px}
+.cierre{font-family:Yeseva,Georgia,serif;font-size:clamp(1.8rem,6vw,3.4rem);line-height:1.15;margin:56px 0 40px;text-align:center;text-wrap:balance}
+footer{color:var(--rosa);text-align:center;font-size:1rem}
+
+@media(min-width:620px){.historia>div{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){
+ .arriba{grid-template-columns:1.12fr 1fr;grid-template-rows:auto 1fr;grid-template-areas:"natalia titulo" "natalia radio";column-gap:28px}
+ .natalia{aspect-ratio:auto;min-height:min(680px,calc(100vh - 110px))}
+ h1{font-size:clamp(3.6rem,6.6vw,5.4rem)}
+ .titulo{padding-bottom:6px}
+ .abajo{grid-template-columns:1.6fr 1fr}
+ .luis{aspect-ratio:auto}
+ .luis img{position:absolute;inset:0}
+ .historia>div{grid-template-columns:repeat(4,1fr);gap:28px}
+}
+@media(prefers-reduced-motion:reduce){.sonando .punto{animation:none}}
+</style>
 </head>
 <body>
-  <header>
-    <h1>La Mujer de Rojo</h1>
-    <p class="subtitulo">Radio del Norte · Música continua</p>
-    <p class="descripcion">
-      Una radio inspirada en la novela de Luis Fader. Aquí suena la música que acompaña a Natali y a Luis: el rojo del traje contra la nieve, las palabras que derriten la envidia, el calor del samovar y las rosas que florecen en el invierno.
-    </p>
-  </header>
+<canvas id="nieve" aria-hidden="true"></canvas>
+<div class="pagina">
+  <div class="idioma" role="group" aria-label="Idioma / Язык">
+    <button data-lang="ru" lang="ru">Русский</button>
+    <button data-lang="es" lang="es">Español</button>
+  </div>
 
   <main>
-    <div class="player-box">
-      <p><span class="live-dot"></span> EN VIVO · 24 HORAS</p>
-      <audio id="radio" controls autoplay>
-        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
-        Tu navegador no soporta audio.
-      </audio>
-      <p class="status" id="nowPlaying">Cargando playlist…</p>
+    <div class="arriba">
+      <div class="titulo">
+        <h1 data-i="titulo">La Mujer de Rojo</h1>
+        <p data-i="bajada">El rojo del traje contra la nieve, el calor del samovar y las rosas que florecen en el invierno.</p>
+      </div>
+      <figure class="vineta natalia"><img src="img/natalia.jpg" width="891" height="946" alt="Natalia, de vestido rojo, lee un diccionario español-ruso en un sillón"></figure>
+
+      <section class="vineta radio" id="radio" aria-label="Radio">
+        <div class="estado">
+          <span><i class="punto" id="punto"></i><b id="modo"></b></span>
+          <button id="volver" data-i="volver" hidden>Volver a la radio</button>
+        </div>
+        <div class="ficha">
+          <img src="img/portada.jpg" width="92" height="92" alt="">
+          <div><div class="tema" id="tema"></div><p id="despues"></p></div>
+        </div>
+        <div class="linea">
+          <span id="ahora">0:00</span>
+          <input type="range" id="barra" min="0" max="1000" value="0" disabled>
+          <span id="total">0:00</span>
+        </div>
+        <div class="mandos">
+          <button class="salto" id="prev" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h3v16H4zM21 4v16L8 12z"/></svg></button>
+          <button id="play"></button>
+          <button class="salto" id="next" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 4h3v16h-3zM3 4l13 8L3 20z"/></svg></button>
+        </div>
+        <label class="volumen"><span data-i="volumen">Volumen</span><input type="range" id="vol" min="0" max="100" value="90"></label>
+        <p id="aviso" role="status"></p>
+      </section>
     </div>
 
-    <h2>Podcasts</h2>
-    <div class="podcasts">
-      <div class="podcast">
-        <h3>Capítulo 1 — La sonrisa inesperada</h3>
-        <p>Luis, el profesor argentino, conoce a Natali. El traje rojo contra la nieve del Norte. El comienzo de todo.</p>
-      </div>
-      <div class="podcast">
-        <h3>Capítulo 4 — La esfera de cristal</h3>
-        <p>La envidia de las estudiantes. El hechizo. Natali atrapada. Las palabras como única arma.</p>
-      </div>
-      <div class="podcast">
-        <h3>Capítulo 9 — El beso que derritió la envidia</h3>
-        <p>El círculo en la nieve. La luz dorada. El momento en que el amor gana.</p>
-      </div>
-      <div class="podcast">
-        <h3>Epílogo — Natali y el monumento</h3>
-        <p>Años después. Las mujeres que se llaman Natali. Las rosas rojas en invierno. “Te amo. En presente. Siempre en presente.”</p>
-      </div>
+    <div class="abajo">
+      <section class="vineta disco">
+        <h2 data-i="canciones">Las canciones</h2>
+        <p data-i="elegir">Tocá una para escucharla entera.</p>
+        <ol id="lista"></ol>
+      </section>
+      <figure class="vineta luis"><img src="img/luis.jpg" width="600" height="1010" loading="lazy" alt="Luis, de camisa negra, frente a una pared turquesa"></figure>
     </div>
+
+    <section class="historia">
+      <h2 data-i="historia">La historia</h2>
+      <div>
+        <article><h3 data-i="h1">La sonrisa inesperada</h3><p data-i="p1">Luis, el profesor argentino, conoce a Natali. El traje rojo contra la nieve del Norte. El comienzo de todo.</p></article>
+        <article><h3 data-i="h2">La esfera de cristal</h3><p data-i="p2">La envidia de las estudiantes. El hechizo. Natali atrapada. Las palabras como única arma.</p></article>
+        <article><h3 data-i="h3">El beso que derritió la envidia</h3><p data-i="p3">El círculo en la nieve. La luz dorada. El momento en que el amor gana.</p></article>
+        <article><h3 data-i="h4">Natali y el monumento</h3><p data-i="p4">Años después. Las mujeres que se llaman Natali. Las rosas rojas en invierno.</p></article>
+      </div>
+    </section>
+    <p class="cierre" data-i="cierre">Te amo. En presente. Siempre en presente.</p>
   </main>
+  <footer data-i="pie">Música e historia de Luis Fader</footer>
+</div>
+<audio id="audio" preload="none"></audio>
 
-  <footer>
-    La Mujer de Rojo Radio · Basada en la novela de Robert Fader / Luis Fader<br>
-    Música libre de derechos · Proyecto personal
-  </footer>
+<script>
+// ---------- Canciones: es / ru = título; d = duración en segundos; g = volumen para que todas suenen parejas ----------
+const TEMAS = [
+  {f:"01-esencia-roja",               es:"Esencia roja",               ru:"Красная сущность",                 d:238.707, g:1},
+  {f:"02-amor-sin-tiempo-ni-espacio", es:"Amor sin tiempo ni espacio", ru:"Любовь вне времени и пространства", d:147.000, g:1},
+  {f:"03-snova-serdcebienie",         es:"Снова сердцебиение",         ru:"Снова сердцебиение",               d:187.152, g:1},
+  {f:"04-invasion-nocturna",          es:"Invasión nocturna",          ru:"Вторжение в твои сны",             d:117.624, g:1},
+  {f:"05-sincera-mirada",             es:"Sincera mirada",             ru:"Искренний взгляд",                 d:144.072, g:.95},
+  {f:"06-suspiros-de-pasion",         es:"Suspiros de pasión",         ru:"Suspiros de pasión",               d:118.032, g:.94},
+  {f:"07-zhenshchina-v-krasnom-2",    es:"Женщина в красном II",       ru:"Женщина в красном II",             d:240.024, g:.77},
+  {f:"08-zhenshchina-v-krasnom",      es:"Женщина в красном",          ru:"Женщина в красном",                d:155.352, g:.98},
+  {f:"09-corazones-agitados",         es:"Corazones agitados",         ru:"Corazones agitados",               d:80.112,  g:1},
+  {f:"10-abrazo-de-armonia",          es:"Abrazo de armonía",          ru:"Abrazo de armonía",                d:199.392, g:1},
+  {f:"11-amor-a-segunda-vista",       es:"Amor a segunda vista",       ru:"Amor a segunda vista",             d:240.024, g:.85},
+  {f:"12-natalia-en-mi-mente",        es:"Natalia en mi mente",        ru:"Natalia en mi mente",              d:160.464, g:.93},
+  {f:"13-insistente-belleza",         es:"Insistente belleza",         ru:"Настойчивая красота",              d:185.835, g:.76}
+];
 
-  <script>
-    const tracks = [
-      { title: "Tema de Natali (ambient invernal)", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" },
-      { title: "Tango del Sur (melancólico)", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" },
-      { title: "Samovar y nieve", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" },
-      { title: "Luz dorada", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3" },
-      { title: "Rosas en el invierno", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3" }
-    ];
+const RU = {
+  titulo:"Женщина в красном",
+  bajada:"Красный костюм на фоне снега, тепло самовара и розы, которые расцветают зимой.",
+  volver:"Вернуться к радио", volumen:"Громкость", canciones:"Песни",
+  elegir:"Нажми на любую, чтобы послушать её целиком.", historia:"История",
+  h1:"Неожиданная улыбка", p1:"Луис, преподаватель из Аргентины, встречает Наталью. Красный костюм на фоне северного снега. Начало всего.",
+  h2:"Стеклянная сфера", p2:"Зависть учениц. Заклятие. Наталья в плену. Слова — единственное оружие.",
+  h3:"Поцелуй, растопивший зависть", p3:"Круг на снегу. Золотой свет. Миг, когда побеждает любовь.",
+  h4:"Натальи и памятник", p4:"Годы спустя. Женщины по имени Наталья. Красные розы зимой.",
+  cierre:"Я люблю тебя. В настоящем времени. Всегда в настоящем.",
+  pie:"Музыка и история — Луис Фадер"
+};
+const ES = {};
+document.querySelectorAll("[data-i]").forEach(e => ES[e.dataset.i] = e.textContent);
+const VOZ = {
+  es:{vivo:"En vivo, las 24 horas", disco:"Canción elegida", encender:"Encender la radio", escuchar:"Escuchar", pausa:"Pausa",
+      cargando:"Cargando…", sigue:"Después: ", juntos:"Quien la encienda ahora escucha esta misma canción, en este mismo momento.",
+      error:"No se pudo cargar la canción. Revisá la conexión y volvé a tocar el botón.", prev:"Canción anterior", next:"Canción siguiente", barra:"Posición en la canción"},
+  ru:{vivo:"В эфире 24 часа", disco:"Выбранная песня", encender:"Включить радио", escuchar:"Слушать", pausa:"Пауза",
+      cargando:"Загрузка…", sigue:"Далее: ", juntos:"Кто включит радио сейчас, услышит эту же песню в этот же момент.",
+      error:"Не удалось загрузить песню. Проверь соединение и нажми кнопку ещё раз.", prev:"Предыдущая песня", next:"Следующая песня", barra:"Позиция в песне"}
+};
 
-    let current = 0;
-    const audio = document.getElementById('radio');
-    const status = document.getElementById('nowPlaying');
+const $ = id => document.getElementById(id), audio = $("audio");
+const guardar = (k,v) => { try { localStorage.setItem("mdr-"+k, v) } catch(e){} };
+const leer = k => { try { return localStorage.getItem("mdr-"+k) } catch(e){ return null } };
 
-    function playNext() {
-      current = (current + 1) % tracks.length;
-      audio.src = tracks[current].src;
-      audio.play().catch(() => {});
-      status.textContent = "Sonando: " + tracks[current].title;
-    }
+let lang = leer("lang") === "es" ? "es" : "ru";
+let vivo = true;          // true = radio en vivo; false = canción elegida
+let quiere = false;       // la persona quiere que suene
+let actual = 0, sigue = 1, cargada = -1, pos = null, cargando = false, fallo = false;
 
-    audio.addEventListener('ended', playNext);
-    audio.addEventListener('play', () => {
-      status.textContent = "Sonando: " + tracks[current].title;
+// ---------- Programación en vivo: sale del reloj, así es la misma para todos ----------
+const VUELTA = TEMAS.reduce((s,t) => s + t.d, 0);
+function mezcla(n){
+  let s = (n * 2654435761 + 77) >>> 0;
+  const azar = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ s>>>15, 1|s); t = t + Math.imul(t ^ t>>>7, 61|t) ^ t; return ((t ^ t>>>14)>>>0) / 4294967296 };
+  const o = TEMAS.map((_,i) => i);
+  for (let i = o.length-1; i > 0; i--) { const j = Math.floor(azar()*(i+1)); [o[i],o[j]] = [o[j],o[i]] }
+  return o;
+}
+function orden(n){          // nunca repite la última canción de la vuelta anterior
+  const o = mezcla(n), ult = mezcla(n-1)[TEMAS.length-1];
+  if (o[0] === ult) [o[0],o[1]] = [o[1],o[0]];
+  return o;
+}
+function enVivo(ms = Date.now()){
+  const s = ms/1000, n = Math.floor(s/VUELTA), o = orden(n);
+  let r = s - n*VUELTA;
+  for (let i = 0; i < o.length; i++) {
+    const d = TEMAS[o[i]].d;
+    if (r < d || i === o.length-1) return {i:o[i], pos:Math.min(r,d), sig: i+1 < o.length ? o[i+1] : orden(n+1)[0], resta:d-r};
+    r -= d;
+  }
+}
+
+// ---------- Reproducción ----------
+function aplicarVolumen(){ audio.volume = Math.min(1, $("vol").value/100 * TEMAS[actual].g) }
+function sonar(i, desde){
+  actual = i; cargada = i; fallo = false; cargando = true; quiere = true; pos = desde > 1 ? desde : null;
+  audio.src = "audio/" + TEMAS[i].f + ".mp3" + (pos ? "#t=" + pos.toFixed(1) : "");
+  aplicarVolumen();
+  const p = audio.play();
+  if (p) p.catch(e => { if (e.name === "NotAllowedError") { quiere = false; cargando = false; pintar() } });
+  sesion(); pintar();
+}
+audio.addEventListener("loadedmetadata", () => { if (pos && audio.currentTime < pos-2) audio.currentTime = pos; pos = null });
+function sintonizar(){
+  vivo = true;
+  let v = enVivo();
+  if (v.resta < 3) v = {...enVivo(Date.now() + v.resta*1000 + 50), pos:0};
+  sigue = v.sig; sonar(v.i, v.pos);
+}
+function elegir(i){ vivo = false; sigue = (i+1) % TEMAS.length; sonar(i, 0) }
+function pausar(){ quiere = false; cargando = false; audio.pause(); pintar() }
+function reanudar(){
+  if (vivo) return sintonizar();
+  if (cargada !== actual || fallo) return sonar(actual, 0);
+  quiere = true; audio.play().catch(() => { quiere = false; pintar() }); pintar();
+}
+audio.addEventListener("ended", () => {
+  if (!vivo) return elegir((actual+1) % TEMAS.length);
+  // Encadena la que sigue desde el comienzo; si se atrasó mucho, vuelve a sintonizar
+  const v = enVivo(), w = enVivo(Date.now() + 15000);
+  if (v.i === sigue && v.pos < 15) { const i = sigue; sigue = v.sig; sonar(i, 0) }
+  else if (w.i === sigue) { const i = sigue; sigue = w.sig; sonar(i, 0) }
+  else sintonizar();
+});
+audio.addEventListener("playing", () => { cargando = false; pintar() });
+audio.addEventListener("waiting", () => { if (quiere) { cargando = true; pintar() } });
+audio.addEventListener("pause", () => { if (!audio.ended && quiere && !cargando) { quiere = false; pintar() } });
+audio.addEventListener("error", () => { if (!audio.getAttribute("src")) return; fallo = true; quiere = false; cargando = false; pintar() });
+
+function sesion(){
+  if (!("mediaSession" in navigator)) return;
+  const ms = navigator.mediaSession;
+  ms.metadata = new MediaMetadata({title:TEMAS[actual][lang], artist:"Luis Fader", album:"La mujer de rojo",
+    artwork:[{src:new URL("img/portada.jpg",location.href).href, sizes:"800x800", type:"image/jpeg"}]});
+  const pon = (a,f) => { try { ms.setActionHandler(a,f) } catch(e){} };
+  pon("play", reanudar); pon("pause", pausar);
+  pon("nexttrack", vivo ? null : () => elegir((actual+1)%TEMAS.length));
+  pon("previoustrack", vivo ? null : () => elegir((actual+TEMAS.length-1)%TEMAS.length));
+}
+
+// ---------- Pantalla ----------
+const mmss = s => { s = Math.max(0,Math.floor(s||0)); return Math.floor(s/60) + ":" + String(s%60).padStart(2,"0") };
+TEMAS.forEach((t,i) => {
+  const li = document.createElement("li");
+  li.innerHTML = `<button><span>${i+1}</span><span data-t></span><span>${mmss(t.d)}</span></button>`;
+  li.firstChild.onclick = () => { elegir(i); if (innerWidth < 900) $("radio").scrollIntoView({behavior:"smooth",block:"center"}) };
+  $("lista").append(li);
+});
+let arrastra = false;
+function tiempo(){
+  if (vivo && !quiere) { const v = enVivo(); if (v.i !== actual || v.sig !== sigue) { actual = v.i; sigue = v.sig; return pintar() } }
+  const d = TEMAS[actual].d;
+  const t = vivo && !quiere ? enVivo().pos : cargada === actual ? (pos || audio.currentTime) : 0;
+  if (arrastra) return;
+  $("ahora").textContent = mmss(t); $("total").textContent = mmss(d);
+  const b = $("barra"); b.value = t/d*1000; b.style.setProperty("--v", Math.min(100,t/d*100) + "%");
+}
+function pintar(){
+  const v = VOZ[lang], suena = quiere && !cargando;
+  document.body.classList.toggle("sonando", suena);
+  $("modo").textContent = vivo ? v.vivo : v.disco;
+  $("punto").hidden = !vivo;
+  $("tema").textContent = TEMAS[actual][lang];
+  $("despues").textContent = v.sigue + TEMAS[sigue][lang];
+  $("play").textContent = quiere ? (cargando ? v.cargando : v.pausa) : vivo ? v.encender : v.escuchar;
+  $("volver").hidden = vivo; $("prev").hidden = $("next").hidden = vivo;
+  $("prev").setAttribute("aria-label", v.prev); $("next").setAttribute("aria-label", v.next);
+  $("barra").disabled = vivo; $("barra").setAttribute("aria-label", v.barra);
+  $("aviso").textContent = fallo ? v.error : vivo ? v.juntos : "";
+  [...$("lista").children].forEach((li,i) => {
+    li.firstChild.setAttribute("aria-current", i === actual);
+    li.querySelector("[data-t]").textContent = TEMAS[i][lang];
+  });
+  tiempo();
+}
+function idioma(l){
+  lang = l; document.documentElement.lang = l;
+  const T = l === "ru" ? RU : ES;
+  document.querySelectorAll("[data-i]").forEach(e => e.textContent = T[e.dataset.i]);
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
+  document.title = l === "ru" ? "Радио «Женщина в красном»" : "La Mujer de Rojo Radio";
+  document.querySelector(".natalia img").alt = l === "ru" ? "Наталья в красном платье читает испано-русский словарь в кресле" : "Natalia, de vestido rojo, lee un diccionario español-ruso en un sillón";
+  document.querySelector(".luis img").alt = l === "ru" ? "Луис в чёрной рубашке у бирюзовой стены" : "Luis, de camisa negra, frente a una pared turquesa";
+  if (cargada >= 0) sesion();
+  pintar();
+}
+document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => { guardar("lang", b.dataset.lang); idioma(b.dataset.lang) });
+$("play").onclick = () => quiere ? pausar() : reanudar();
+$("volver").onclick = sintonizar;
+$("next").onclick = () => elegir((actual+1) % TEMAS.length);
+$("prev").onclick = () => audio.currentTime > 4 ? audio.currentTime = 0 : elegir((actual+TEMAS.length-1) % TEMAS.length);
+$("barra").oninput = e => { arrastra = true; e.target.style.setProperty("--v", e.target.value/10 + "%"); $("ahora").textContent = mmss(e.target.value/1000*TEMAS[actual].d) };
+$("barra").onchange = e => { arrastra = false; if (cargada === actual) audio.currentTime = e.target.value/1000*TEMAS[actual].d; tiempo() };
+const vol = leer("vol"); if (vol !== null) $("vol").value = vol;
+const pintaVol = () => $("vol").style.setProperty("--v", $("vol").value + "%");
+$("vol").oninput = () => { aplicarVolumen(); pintaVol(); guardar("vol", $("vol").value) };
+pintaVol();
+{ const v = enVivo(); actual = v.i; sigue = v.sig }
+idioma(lang);
+setInterval(tiempo, 500);
+
+// ---------- Nieve que se vuelve pétalos cuando suena la música ----------
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const c = $("nieve"), x = c.getContext("2d"); let W, H, copos = [], antes = 0, rosa = 0;
+  const nuevo = y => ({x:Math.random()*W, y, r:1+Math.random()*2.2, v:14+Math.random()*26, f:Math.random()*6.3, giro:Math.random()*6.3, u:Math.random()});
+  function medir(){ const k = Math.min(devicePixelRatio||1,2); W = innerWidth; H = innerHeight; c.width = W*k; c.height = H*k; x.setTransform(k,0,0,k,0,0);
+    copos = Array.from({length:Math.min(60,Math.round(W/20))}, () => nuevo(Math.random()*H)) }
+  let ancho = innerWidth; medir(); addEventListener("resize", () => { if (innerWidth !== ancho || innerHeight > H) { ancho = innerWidth; medir() } });
+  function paso(t){
+    const dt = Math.min(.05,(t-antes)/1000); antes = t;
+    const meta = document.body.classList.contains("sonando") ? 1 : 0;
+    rosa += Math.sign(meta-rosa) * Math.min(Math.abs(meta-rosa), dt/3);
+    x.clearRect(0,0,W,H);
+    copos.forEach((p,i) => {
+      p.y += p.v*dt; p.x += Math.sin(t/1400+p.f)*12*dt; p.giro += dt*.8;
+      if (p.y > H+12) copos[i] = p = nuevo(-12);
+      if (p.u < rosa*.6) {           // pétalo
+        x.save(); x.translate(p.x,p.y); x.rotate(p.giro); x.scale(1, .45+.45*Math.abs(Math.sin(p.giro*1.3)));
+        const s = p.r*2.6; x.beginPath(); x.moveTo(0,-s); x.bezierCurveTo(s*1.3,-s*.6,s*.9,s,0,s*1.2); x.bezierCurveTo(-s*.9,s,-s*1.3,-s*.6,0,-s);
+        x.fillStyle = "#e5232f"; x.fill(); x.strokeStyle = "rgba(20,10,12,.55)"; x.lineWidth = .8; x.stroke(); x.restore();
+      } else { x.beginPath(); x.arc(p.x,p.y,p.r,0,6.3); x.fillStyle = "rgba(255,255,255,.75)"; x.fill() }
     });
-
-    audio.play().catch(() => {
-      status.textContent = "Haz clic en play para comenzar la radio";
-    });
-  </script>
+    requestAnimationFrame(paso);
+  }
+  requestAnimationFrame(paso);
+})();
+</script>
 </body>
 </html>
