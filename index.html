@@ -83,6 +83,14 @@ h2{font-size:clamp(2.9rem,9vw,4rem);line-height:1.1}
 
 .historia{margin-top:72px}
 .historia>div{display:grid;gap:26px;margin-top:14px}
+.podcast{display:grid;grid-template-columns:92px 1fr;gap:8px 24px;align-items:center;background:rgba(255,250,247,.9);border-radius:36px;box-shadow:0 22px 60px -18px rgba(190,70,85,.35);padding:22px 28px;margin:16px 0 36px}
+.podcast p{color:var(--suave);line-height:1.45}
+#pod-play{width:92px;height:85px;border-radius:40px}
+#pod-play svg{width:100%;height:100%;overflow:visible}
+#pod-play .c{fill:var(--rojo);transform-origin:50% 55%}
+#pod-play:hover .c{fill:#dc4258}
+#pod-play .icono{fill:var(--papel)}
+.pod-sonando #pod-play .c{animation:latir 1.5s ease-in-out infinite}
 .historia h3{font-size:1.15rem;line-height:1.3;color:var(--rojo);margin-bottom:4px;text-wrap:balance}
 .cierre{font-size:clamp(3rem,11vw,5.6rem);line-height:1.12;text-align:center;padding:84px 18px 64px;white-space:pre-line}
 footer{color:var(--suave);text-align:center;font-size:.95rem;padding:0 18px 36px}
@@ -98,7 +106,8 @@ footer{color:var(--suave);text-align:center;font-size:.95rem;padding:0 18px 36px
  h1{font-size:clamp(4.6rem,7.6vw,7rem);white-space:nowrap}
  .abajo{grid-template-columns:1.35fr 1fr;gap:72px}
 }
-@media(prefers-reduced-motion:reduce){.sonando .corazon .c{animation:none}}
+@media(max-width:520px){.podcast{grid-template-columns:72px 1fr;gap:8px 16px;padding:20px}#pod-play{width:72px;height:66px}.podcast>div{display:contents}.podcast h3{margin:0}.podcast p,.podcast .linea{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.sonando .corazon .c,.pod-sonando #pod-play .c{animation:none}}
 /* Doce ilustraciones originales: rotación continua e independiente del audio. */
 .rotativa{display:grid;isolation:isolate;overflow:hidden}
 .rotativa img{grid-area:1/1;opacity:0;transition:opacity 1.4s ease-in-out;pointer-events:none}
@@ -158,6 +167,19 @@ footer{color:var(--suave);text-align:center;font-size:.95rem;padding:0 18px 36px
 
     <section class="historia">
       <h2 class="manuscrita" data-i="historia">La historia</h2>
+      <section class="podcast" aria-labelledby="pod-titulo">
+        <button id="pod-play"><svg viewBox="0 0 100 92" aria-hidden="true">
+          <path class="c" d="M50 88C20 66 4 49 4 28 4 13 15 4 27 4c10 0 18 5 23 14C55 9 63 4 73 4c12 0 23 9 23 24 0 21-16 38-46 60z"/>
+          <path class="icono" id="pod-ic-play" d="M42 29.500c0-2 2-3.200 3.700-2.200l20 12.200c1.700 1 1.700 3.400 0 4.400l-20 12.200c-1.700 1-3.700-.2-3.700-2.200z"/>
+          <g class="icono" id="pod-ic-pausa" style="display:none"><rect x="37" y="28" width="9" height="28" rx="4"/><rect x="54" y="28" width="9" height="28" rx="4"/></g>
+        </svg></button>
+        <div>
+          <h3 id="pod-titulo" data-i="podT">El podcast de la novela</h3>
+          <p data-i="podP">Una charla en ruso sobre el amor de Luis y Natali, con la música del disco.</p>
+          <div class="linea"><span id="pod-ahora">0:00</span><input type="range" id="pod-barra" min="0" max="1000" value="0"><span>14:48</span></div>
+        </div>
+        <audio id="pod-audio" preload="none" src="podcast/zhenshchina-v-krasnom.mp3"></audio>
+      </section>
       <div>
         <article><h3 data-i="h1">La sonrisa inesperada</h3><p data-i="p1">Luis, el profesor argentino, conoce a Natali. El traje rojo contra la nieve del Norte. El comienzo de todo.</p></article>
         <article><h3 data-i="h2">La esfera de cristal</h3><p data-i="p2">La envidia de las estudiantes. El hechizo. Natali atrapada. Las palabras como única arma.</p></article>
@@ -199,6 +221,7 @@ const RU = {
   bajada:"Красный костюм на фоне снега, тепло самовара и розы, которые расцветают зимой.",
   volumen:"Громкость", canciones:"Скоро в эфире",
   historia:"История",
+  podT:"Подкаст о романе", podP:"Разговор о любви Луиса и Натальи под музыку альбома.",
   h1:"Неожиданная улыбка", p1:"Луис, преподаватель из Аргентины, встречает Наталью. Красный костюм на фоне северного снега. Начало всего.",
   h2:"Стеклянная сфера", p2:"Зависть учениц. Заклятие. Наталья в плену. Слова — единственное оружие.",
   h3:"Поцелуй, растопивший зависть", p3:"Круг на снегу. Золотой свет. Миг, когда побеждает любовь.",
@@ -413,6 +436,29 @@ let turnoIlustracion=0;
 function rotarGaleria(){galerias.forEach(g=>mostrarIlustracion(g,turnoIlustracion));turnoIlustracion=(turnoIlustracion+1)%ILUSTRACIONES.length;}
 
 
+// ---------- Podcast: al encenderlo se calla la radio, y al revés ----------
+const pod = $("pod-audio"), POD_D = 888.7;
+function pintarPod(){
+  const on = !pod.paused, r = lang === "ru";
+  document.body.classList.toggle("pod-sonando", on);
+  $("pod-ic-play").style.display = on ? "none" : ""; $("pod-ic-pausa").style.display = on ? "" : "none";
+  $("pod-play").setAttribute("aria-label", on ? (r ? "Пауза" : "Pausa") : (r ? "Слушать подкаст" : "Escuchar el podcast"));
+  $("pod-barra").setAttribute("aria-label", r ? "Позиция в подкасте" : "Posición en el podcast");
+}
+function sesionPod(){
+  if (!("mediaSession" in navigator)) return;
+  const ms = navigator.mediaSession;
+  ms.metadata = new MediaMetadata({title:lang === "ru" ? "Подкаст о романе" : "El podcast de la novela", artist:"Luis Fader", album:"La mujer de rojo",
+    artwork:[{src:new URL("img/portada.jpg",location.href).href, sizes:"800x800", type:"image/jpeg"}]});
+  try { ms.setActionHandler("play", () => pod.play()); ms.setActionHandler("pause", () => pod.pause()) } catch(e){}
+}
+$("pod-play").onclick = () => { if (!pod.paused) return pod.pause(); if (quiere) pausar(); sesionPod(); pod.play().catch(() => {}) };
+["play","pause","ended"].forEach(e => pod.addEventListener(e, pintarPod));
+audio.addEventListener("play", () => pod.pause());
+pod.addEventListener("timeupdate", () => { const t = pod.currentTime, b = $("pod-barra"); $("pod-ahora").textContent = mmss(t); if (!podArrastra) { b.value = t/POD_D*1000; b.style.setProperty("--v", t/POD_D*100 + "%") } });
+let podArrastra = false;
+$("pod-barra").oninput = e => { podArrastra = true; e.target.style.setProperty("--v", e.target.value/10 + "%") };
+$("pod-barra").onchange = e => { podArrastra = false; pod.currentTime = e.target.value/1000*POD_D };
 function idioma(l){
   lang = l; document.documentElement.lang = l;
   const T = l === "ru" ? RU : ES;
@@ -421,6 +467,7 @@ function idioma(l){
   document.title = l === "ru" ? "Радио «Женщина в красном»" : "La Mujer de Rojo Radio";
   traducirGaleria();
   if (quiere) sesion();
+  pintarPod();
   pintar();
 }
 document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => { guardar("lang", b.dataset.lang); idioma(b.dataset.lang) });

@@ -4,7 +4,8 @@ Radio inspirada en la novela *Женщина в красном* (*La mujer de ro
 Sitio: https://luisfader.github.io/mujerrojo/
 
 - `index.html`: la página completa (radio en vivo, próximas 5 canciones, español y ruso).
-- `audio/`: las 13 canciones del disco y "Siempre en presente".
+- `audio/`: las 16 canciones que suenan en la radio.
+- `podcast/`: el podcast de la novela, con música del disco.
 - `img/`: ilustraciones de Natalia y Luis, y la portada del disco.
 
 ## Cómo funciona la radio
