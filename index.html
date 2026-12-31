@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Mujer de Rojo Radio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --rojo: #c41e3a;
+      --rojo-oscuro: #8b1428;
+      --nieve: #f5f5f7;
+      --fondo: #0c0e14;
+      --texto: #e8e6e3;
+      --acento: #d4af37;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--fondo);
+      color: var(--texto);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      background-image: radial-gradient(ellipse at top, #1a1520 0%, var(--fondo) 70%);
+    }
+    header {
+      text-align: center;
+      padding: 3rem 1rem 2rem;
+      border-bottom: 1px solid rgba(196, 30, 58, 0.3);
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 700;
+      color: var(--rojo);
+      letter-spacing: -0.02em;
+      text-shadow: 0 0 40px rgba(196, 30, 58, 0.4);
+    }
+    .subtitulo {
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--acento);
+      margin-top: 0.5rem;
+      font-family: 'Playfair Display', serif;
+    }
+    .descripcion {
+      max-width: 680px;
+      margin: 1.5rem auto 0;
+      line-height: 1.6;
+      color: #b0aea8;
+      font-size: 1.05rem;
+    }
+    main { max-width: 900px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+    .player-box {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(196, 30, 58, 0.4);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      margin-bottom: 3rem;
+      box-shadow: 0 10px 40px rgba(196, 30, 58, 0.1);
+    }
+    audio {
+      width: 100%;
+      max-width: 500px;
+      margin: 1rem 0;
+    }
+    .status {
+      font-size: 0.9rem;
+      color: var(--acento);
+      margin-top: 0.5rem;
+      letter-spacing: 0.1em;
+    }
+    h2 {
+      font-family: 'Playfair Display', serif;
+      color: var(--rojo);
+      margin: 2rem 0 1rem;
+      font-size: 2rem;
+    }
+    .podcasts {
+      display: grid;
+      gap: 1.2rem;
+    }
+    .podcast {
+      background: rgba(255,255,255,0.02);
+      border-left: 3px solid var(--rojo);
+      padding: 1.2rem 1.4rem;
+      border-radius: 0 8px 8px 0;
+    }
+    .podcast h3 {
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 0.4rem;
+      color: var(--nieve);
+    }
+    .podcast p {
+      color: #a0a0a0;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: #666;
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+    .live-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: #e74c3c;
+      border-radius: 50%;
+      margin-right: 6px;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0% { opacity: 1; }
+      50% { opacity: 0.4; }
+      100% { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>La Mujer de Rojo</h1>
+    <p class="subtitulo">Radio del Norte · Música continua</p>
+    <p class="descripcion">
+      Una radio inspirada en la novela de Luis Fader. Aquí suena la música que acompaña a Natali y a Luis: el rojo del traje contra la nieve, las palabras que derriten la envidia, el calor del samovar y las rosas que florecen en el invierno.
+    </p>
+  </header>
+
+  <main>
+    <div class="player-box">
+      <p><span class="live-dot"></span> EN VIVO · 24 HORAS</p>
+      <audio id="radio" controls autoplay>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        Tu navegador no soporta audio.
+      </audio>
+      <p class="status" id="nowPlaying">Cargando playlist…</p>
+    </div>
+
+    <h2>Podcasts</h2>
+    <div class="podcasts">
+      <div class="podcast">
+        <h3>Capítulo 1 — La sonrisa inesperada</h3>
+        <p>Luis, el profesor argentino, conoce a Natali. El traje rojo contra la nieve del Norte. El comienzo de todo.</p>
+      </div>
+      <div class="podcast">
+        <h3>Capítulo 4 — La esfera de cristal</h3>
+        <p>La envidia de las estudiantes. El hechizo. Natali atrapada. Las palabras como única arma.</p>
+      </div>
+      <div class="podcast">
+        <h3>Capítulo 9 — El beso que derritió la envidia</h3>
+        <p>El círculo en la nieve. La luz dorada. El momento en que el amor gana.</p>
+      </div>
+      <div class="podcast">
+        <h3>Epílogo — Natali y el monumento</h3>
+        <p>Años después. Las mujeres que se llaman Natali. Las rosas rojas en invierno. “Te amo. En presente. Siempre en presente.”</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    La Mujer de Rojo Radio · Basada en la novela de Robert Fader / Luis Fader<br>
+    Música libre de derechos · Proyecto personal
+  </footer>
+
+  <script>
+    const tracks = [
+      { title: "Tema de Natali (ambient invernal)", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" },
+      { title: "Tango del Sur (melancólico)", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" },
+      { title: "Samovar y nieve", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" },
+      { title: "Luz dorada", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3" },
+      { title: "Rosas en el invierno", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3" }
+    ];
+
+    let current = 0;
+    const audio = document.getElementById('radio');
+    const status = document.getElementById('nowPlaying');
+
+    function playNext() {
+      current = (current + 1) % tracks.length;
+      audio.src = tracks[current].src;
+      audio.play().catch(() => {});
+      status.textContent = "Sonando: " + tracks[current].title;
+    }
+
+    audio.addEventListener('ended', playNext);
+    audio.addEventListener('play', () => {
+      status.textContent = "Sonando: " + tracks[current].title;
+    });
+
+    audio.play().catch(() => {
+      status.textContent = "Haz clic en play para comenzar la radio";
+    });
+  </script>
+</body>
+</html>
