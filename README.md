@@ -3,7 +3,7 @@
 Radio inspirada en la novela *Женщина в красном* (*La mujer de rojo*) de Luis Fader.
 Sitio: https://luisfader.github.io/mujerrojo/
 
-- `index.html`: la página completa (radio en vivo, lista de canciones, español y ruso).
+- `index.html`: la página completa (radio en vivo, próximas 5 canciones, español y ruso).
 - `audio/`: las 13 canciones del disco.
 - `img/`: ilustraciones de Natalia y Luis, y la portada del disco.
 

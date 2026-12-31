@@ -44,7 +44,6 @@ h1{font-size:clamp(3.5rem,16.5vw,6.6rem);line-height:.95;padding:.08em 0}
 
 .radio{background:rgba(255,250,247,.9);border-radius:36px;box-shadow:0 22px 60px -18px rgba(190,70,85,.35);padding:20px 22px 24px;margin:24px auto 0;max-width:470px}
 .estado{min-height:44px;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;color:var(--suave);font-size:.95rem}
-#volver{min-height:44px;padding:0 16px;border-radius:99px;background:var(--rubor);color:var(--texto);font-weight:700}
 .corazon{display:block;width:150px;height:138px;margin:2px auto 0;position:relative;border-radius:60px}
 .corazon svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .corazon .c{fill:var(--rojo);filter:drop-shadow(0 12px 16px rgba(207,47,69,.35));transform-origin:50% 55%;transition:fill .2s}
@@ -55,11 +54,8 @@ h1{font-size:clamp(3.5rem,16.5vw,6.6rem);line-height:.95;padding:.08em 0}
 @keyframes latir{0%,45%,100%{transform:scale(1)}14%{transform:scale(1.075)}26%{transform:scale(1.01)}34%{transform:scale(1.05)}}
 .mandos{display:flex;align-items:center;justify-content:center;gap:14px}
 .mandos .corazon{margin:0}
-.salto{width:52px;height:52px;border-radius:50%;background:var(--rubor);color:var(--rojo);display:grid;place-items:center}
-.salto svg{width:20px;height:20px}
 #rotulo{color:var(--suave);font-size:.95rem;margin-top:2px}
 .tema{font-weight:700;font-size:1.45rem;line-height:1.25;margin-top:10px;text-wrap:balance}
-#despues{color:var(--suave);font-size:.98rem;margin-top:2px}
 .linea{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin-top:12px;font-size:.9rem;color:var(--suave);font-variant-numeric:tabular-nums}
 input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:28px;background:none;cursor:pointer}
 input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:linear-gradient(90deg,var(--rojo) var(--v,0%),var(--rubor) var(--v,0%))}
@@ -77,12 +73,10 @@ input[type=range]:disabled::-moz-range-thumb{visibility:hidden}
 .abajo,.historia{max-width:1060px;margin:0 auto;padding:0 18px}
 .abajo{display:grid;gap:44px;margin-top:64px}
 h2{font-size:clamp(2.9rem,9vw,4rem);line-height:1.1}
-.disco>p{color:var(--suave);margin-bottom:14px}
 .disco ol{list-style:none}
-.disco li button{width:100%;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;text-align:left;padding:11px 20px;min-height:48px;border-radius:26px;line-height:1.35;transition:background .2s}
-.disco li button span:last-child{color:var(--suave);font-size:.92rem;font-variant-numeric:tabular-nums}
-.disco li button:hover{background:rgba(255,250,247,.9)}
-.disco li button[aria-current=true]{background:var(--rubor);font-weight:700}
+.disco li{display:grid;grid-template-columns:4.2em 1fr;gap:12px;align-items:baseline;padding:13px 0;font-size:1.15rem;line-height:1.35}
+.disco li time{color:var(--rojo);font-weight:700;font-variant-numeric:tabular-nums}
+.disco{align-self:center}
 .luis{align-self:center;justify-self:center;width:min(100%,370px)}
 .luis img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 0;border-radius:999px 999px 0 0;
  -webkit-mask-image:linear-gradient(#000 68%,transparent);mask-image:linear-gradient(#000 68%,transparent)}
@@ -125,23 +119,19 @@ footer{color:var(--suave);text-align:center;font-size:.95rem;padding:0 18px 36px
         <section class="radio" id="radio" aria-label="Radio">
           <div class="estado">
             <span id="modo"></span>
-            <button id="volver" data-i="volver" hidden>Volver a la radio</button>
           </div>
           <div class="mandos">
-            <button class="salto" id="prev" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 5h2.5v14H4zM20 5v14L8 12z"/></svg></button>
             <button class="corazon" id="play"><svg viewBox="0 0 100 92" aria-hidden="true">
               <path class="c" d="M50 88C20 66 4 49 4 28 4 13 15 4 27 4c10 0 18 5 23 14C55 9 63 4 73 4c12 0 23 9 23 24 0 21-16 38-46 60z"/>
               <path class="icono" id="ic-play" d="M42 29.500c0-2 2-3.200 3.700-2.200l20 12.200c1.700 1 1.700 3.400 0 4.400l-20 12.200c-1.700 1-3.700-.2-3.700-2.200z"/>
               <g class="icono" id="ic-pausa"><rect x="37" y="28" width="9" height="28" rx="4"/><rect x="54" y="28" width="9" height="28" rx="4"/></g>
             </svg></button>
-            <button class="salto" id="next" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.500 5H20v14h-2.500zM4 5l12 7-12 7z"/></svg></button>
           </div>
           <p id="rotulo" aria-hidden="true"></p>
           <div class="tema" id="tema"></div>
-          <p id="despues"></p>
           <div class="linea">
             <span id="ahora">0:00</span>
-            <input type="range" id="barra" min="0" max="1000" value="0" disabled>
+            <input type="range" id="barra" min="0" max="1000" value="0" disabled aria-hidden="true">
             <span id="total">0:00</span>
           </div>
           <label class="volumen"><span data-i="volumen">Volumen</span><input type="range" id="vol" min="0" max="100" value="90"></label>
@@ -152,8 +142,7 @@ footer{color:var(--suave);text-align:center;font-size:.95rem;padding:0 18px 36px
 
     <div class="abajo">
       <section class="disco">
-        <h2 class="manuscrita" data-i="canciones">Las canciones</h2>
-        <p data-i="elegir">Tocá una para escucharla entera.</p>
+        <h2 class="manuscrita" data-i="canciones">Lo que viene</h2>
         <ol id="lista"></ol>
       </section>
       <figure class="luis"><img src="img/luis.jpg" width="600" height="1010" loading="lazy" alt="Luis, de camisa negra, frente a una pared rosada"></figure>
@@ -197,8 +186,8 @@ const TEMAS = [
 const RU = {
   titulo:"Женщина в красном",
   bajada:"Красный костюм на фоне снега, тепло самовара и розы, которые расцветают зимой.",
-  volver:"Вернуться к радио", volumen:"Громкость", canciones:"Песни",
-  elegir:"Нажми на любую, чтобы послушать её целиком.", historia:"История",
+  volumen:"Громкость", canciones:"Скоро в эфире",
+  historia:"История",
   h1:"Неожиданная улыбка", p1:"Луис, преподаватель из Аргентины, встречает Наталью. Красный костюм на фоне северного снега. Начало всего.",
   h2:"Стеклянная сфера", p2:"Зависть учениц. Заклятие. Наталья в плену. Слова — единственное оружие.",
   h3:"Поцелуй, растопивший зависть", p3:"Круг на снегу. Золотой свет. Миг, когда побеждает любовь.",
@@ -209,12 +198,12 @@ const RU = {
 const ES = {};
 document.querySelectorAll("[data-i]").forEach(e => ES[e.dataset.i] = e.textContent);
 const VOZ = {
-  es:{vivo:"En vivo, las 24 horas", disco:"Canción elegida", encender:"Encender la radio", escuchar:"Escuchar", pausa:"Pausa",
-      cargando:"Cargando…", sigue:"Después: ", juntos:"Quien la encienda ahora escucha esta misma canción, en este mismo momento.",
-      error:"No se pudo cargar la canción. Revisá la conexión y volvé a tocar el botón.", prev:"Canción anterior", next:"Canción siguiente", barra:"Posición en la canción"},
-  ru:{vivo:"В эфире 24 часа", disco:"Выбранная песня", encender:"Включить радио", escuchar:"Слушать", pausa:"Пауза",
-      cargando:"Загрузка…", sigue:"Далее: ", juntos:"Кто включит радио сейчас, услышит эту же песню в этот же момент.",
-      error:"Не удалось загрузить песню. Проверь соединение и нажми кнопку ещё раз.", prev:"Предыдущая песня", next:"Следующая песня", barra:"Позиция в песне"}
+  es:{vivo:"En vivo, las 24 horas", encender:"Encender la radio", pausa:"Pausa",
+      cargando:"Cargando…", juntos:"Quien la encienda ahora escucha esta misma canción, en este mismo momento.",
+      error:"No se pudo cargar la canción. Revisá la conexión y volvé a tocar el botón."},
+  ru:{vivo:"В эфире 24 часа", encender:"Включить радио", pausa:"Пауза",
+      cargando:"Загрузка…", juntos:"Кто включит радио сейчас, услышит эту же песню в этот же момент.",
+      error:"Не удалось загрузить песню. Проверь соединение и нажми кнопку ещё раз."}
 };
 
 const $ = id => document.getElementById(id), audio = $("audio");
@@ -222,9 +211,8 @@ const guardar = (k,v) => { try { localStorage.setItem("mdr-"+k, v) } catch(e){} 
 const leer = k => { try { return localStorage.getItem("mdr-"+k) } catch(e){ return null } };
 
 let lang = leer("lang") === "es" ? "es" : "ru";
-let vivo = true;          // true = radio en vivo; false = canción elegida
 let quiere = false;       // la persona quiere que suene
-let actual = 0, sigue = 1, cargada = -1, pos = null, cargando = false, fallo = false;
+let actual = 0, sigue = 1, pos = null, cargando = false, fallo = false;
 
 // ---------- Programación en vivo: sale del reloj, así es la misma para todos ----------
 const VUELTA = TEMAS.reduce((s,t) => s + t.d, 0);
@@ -253,7 +241,7 @@ function enVivo(ms = Date.now()){
 // ---------- Reproducción ----------
 function aplicarVolumen(){ audio.volume = Math.min(1, $("vol").value/100 * TEMAS[actual].g) }
 function sonar(i, desde){
-  actual = i; cargada = i; fallo = false; cargando = true; quiere = true; pos = desde > 1 ? desde : null;
+  actual = i; fallo = false; cargando = true; quiere = true; pos = desde > 1 ? desde : null;
   audio.src = "audio/" + TEMAS[i].f + ".mp3" + (pos ? "#t=" + pos.toFixed(1) : "");
   aplicarVolumen();
   const p = audio.play();
@@ -262,20 +250,12 @@ function sonar(i, desde){
 }
 audio.addEventListener("loadedmetadata", () => { if (pos && audio.currentTime < pos-2) audio.currentTime = pos; pos = null });
 function sintonizar(){
-  vivo = true;
   let v = enVivo();
   if (v.resta < 3) v = {...enVivo(Date.now() + v.resta*1000 + 50), pos:0};
   sigue = v.sig; sonar(v.i, v.pos);
 }
-function elegir(i){ vivo = false; sigue = (i+1) % TEMAS.length; sonar(i, 0) }
 function pausar(){ quiere = false; cargando = false; audio.pause(); pintar() }
-function reanudar(){
-  if (vivo) return sintonizar();
-  if (cargada !== actual || fallo) return sonar(actual, 0);
-  quiere = true; audio.play().catch(() => { quiere = false; pintar() }); pintar();
-}
 audio.addEventListener("ended", () => {
-  if (!vivo) return elegir((actual+1) % TEMAS.length);
   // Encadena la que sigue desde el comienzo; si se atrasó mucho, vuelve a sintonizar
   const v = enVivo(), w = enVivo(Date.now() + 15000);
   if (v.i === sigue && v.pos < 15) { const i = sigue; sigue = v.sig; sonar(i, 0) }
@@ -293,45 +273,37 @@ function sesion(){
   ms.metadata = new MediaMetadata({title:TEMAS[actual][lang], artist:"Luis Fader", album:"La mujer de rojo",
     artwork:[{src:new URL("img/portada.jpg",location.href).href, sizes:"800x800", type:"image/jpeg"}]});
   const pon = (a,f) => { try { ms.setActionHandler(a,f) } catch(e){} };
-  pon("play", reanudar); pon("pause", pausar);
-  pon("nexttrack", vivo ? null : () => elegir((actual+1)%TEMAS.length));
-  pon("previoustrack", vivo ? null : () => elegir((actual+TEMAS.length-1)%TEMAS.length));
+  pon("play", sintonizar); pon("pause", pausar);
 }
 
 // ---------- Pantalla ----------
 const mmss = s => { s = Math.max(0,Math.floor(s||0)); return Math.floor(s/60) + ":" + String(s%60).padStart(2,"0") };
-TEMAS.forEach((t,i) => {
-  const li = document.createElement("li");
-  li.innerHTML = `<button><span data-t></span><span>${mmss(t.d)}</span></button>`;
-  li.firstChild.onclick = () => { elegir(i); if (innerWidth < 900) $("radio").scrollIntoView({behavior:"smooth",block:"center"}) };
-  $("lista").append(li);
-});
-let arrastra = false;
+function proximos(n){          // las n canciones que vienen, con su hora
+  const l = []; let ms = Date.now(), v = enVivo(ms);
+  while (l.length < n) { ms += v.resta*1000 + 20; v = enVivo(ms); if (l.length || v.i !== actual) l.push({i:v.i, ms}) }
+  return l;
+}
 function tiempo(){
-  if (vivo && !quiere) { const v = enVivo(); if (v.i !== actual || v.sig !== sigue) { actual = v.i; sigue = v.sig; return pintar() } }
+  if (!quiere) { const v = enVivo(); if (v.i !== actual || v.sig !== sigue) { actual = v.i; sigue = v.sig; return pintar() } }
   const d = TEMAS[actual].d;
-  const t = vivo && !quiere ? enVivo().pos : cargada === actual ? (pos || audio.currentTime) : 0;
-  if (arrastra) return;
+  const t = quiere ? (pos || audio.currentTime) : enVivo().pos;
   $("ahora").textContent = mmss(t); $("total").textContent = mmss(d);
   const b = $("barra"); b.value = t/d*1000; b.style.setProperty("--v", Math.min(100,t/d*100) + "%");
 }
 function pintar(){
   const v = VOZ[lang], suena = quiere && !cargando;
   document.body.classList.toggle("sonando", suena); document.body.classList.toggle("cargando", cargando);
-  $("modo").textContent = vivo ? v.vivo : v.disco;
+  $("modo").textContent = v.vivo;
   $("tema").textContent = TEMAS[actual][lang];
-  $("despues").textContent = v.sigue + TEMAS[sigue][lang];
-  const rot = quiere ? (cargando ? v.cargando : v.pausa) : vivo ? v.encender : v.escuchar;
+  const rot = quiere ? (cargando ? v.cargando : v.pausa) : v.encender;
   $("rotulo").textContent = rot; $("play").setAttribute("aria-label", rot);
   $("ic-play").style.display = quiere ? "none" : ""; $("ic-pausa").style.display = quiere ? "" : "none";
-  $("volver").hidden = vivo; $("prev").hidden = $("next").hidden = vivo;
-  $("prev").setAttribute("aria-label", v.prev); $("next").setAttribute("aria-label", v.next);
-  $("barra").disabled = vivo; $("barra").setAttribute("aria-label", v.barra);
-  $("aviso").textContent = fallo ? v.error : vivo ? v.juntos : "";
-  [...$("lista").children].forEach((li,i) => {
-    li.firstChild.setAttribute("aria-current", i === actual);
-    li.querySelector("[data-t]").textContent = TEMAS[i][lang];
-  });
+  $("aviso").textContent = fallo ? v.error : v.juntos;
+  $("lista").replaceChildren(...proximos(5).map(p => {
+    const li = document.createElement("li"), h = document.createElement("time"), f = new Date(p.ms);
+    h.textContent = String(f.getHours()).padStart(2,"0") + ":" + String(f.getMinutes()).padStart(2,"0");
+    li.append(h, TEMAS[p.i][lang]); return li;
+  }));
   tiempo();
 }
 function idioma(l){
@@ -342,16 +314,11 @@ function idioma(l){
   document.title = l === "ru" ? "Радио «Женщина в красном»" : "La Mujer de Rojo Radio";
   document.querySelector(".natalia img").alt = l === "ru" ? "Наталья в красном платье читает испано-русский словарь в кресле" : "Natalia, de vestido rojo, lee un diccionario español-ruso en un sillón";
   document.querySelector(".luis img").alt = l === "ru" ? "Луис в чёрной рубашке у розовой стены" : "Luis, de camisa negra, frente a una pared rosada";
-  if (cargada >= 0) sesion();
+  if (quiere) sesion();
   pintar();
 }
 document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => { guardar("lang", b.dataset.lang); idioma(b.dataset.lang) });
-$("play").onclick = () => quiere ? pausar() : reanudar();
-$("volver").onclick = sintonizar;
-$("next").onclick = () => elegir((actual+1) % TEMAS.length);
-$("prev").onclick = () => audio.currentTime > 4 ? audio.currentTime = 0 : elegir((actual+TEMAS.length-1) % TEMAS.length);
-$("barra").oninput = e => { arrastra = true; e.target.style.setProperty("--v", e.target.value/10 + "%"); $("ahora").textContent = mmss(e.target.value/1000*TEMAS[actual].d) };
-$("barra").onchange = e => { arrastra = false; if (cargada === actual) audio.currentTime = e.target.value/1000*TEMAS[actual].d; tiempo() };
+$("play").onclick = () => quiere ? pausar() : sintonizar();
 const vol = leer("vol"); if (vol !== null) $("vol").value = vol;
 const pintaVol = () => $("vol").style.setProperty("--v", $("vol").value + "%");
 $("vol").oninput = () => { aplicarVolumen(); pintaVol(); guardar("vol", $("vol").value) };
