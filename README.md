@@ -9,7 +9,7 @@ Sitio: https://luisfader.github.io/mujerrojo/
 
 ## Cómo funciona la radio
 
-La programación sale del reloj: todos los que la encienden al mismo tiempo escuchan la misma canción en el mismo punto.
+La programación sale del reloj, las 24 horas.
 
 ## Agregar o sacar una canción
 

@@ -199,10 +199,10 @@ const ES = {};
 document.querySelectorAll("[data-i]").forEach(e => ES[e.dataset.i] = e.textContent);
 const VOZ = {
   es:{vivo:"En vivo, las 24 horas", encender:"Encender la radio", pausa:"Pausa",
-      cargando:"Cargando…", juntos:"Quien la encienda ahora escucha esta misma canción, en este mismo momento.",
+      cargando:"Cargando…", dedicado:"Esta radio suena solo para vos. Cada canción habla de vos.",
       error:"No se pudo cargar la canción. Revisá la conexión y volvé a tocar el botón."},
   ru:{vivo:"В эфире 24 часа", encender:"Включить радио", pausa:"Пауза",
-      cargando:"Загрузка…", juntos:"Кто включит радио сейчас, услышит эту же песню в этот же момент.",
+      cargando:"Загрузка…", dedicado:"Это радио звучит только для тебя. Каждая песня в нём — о тебе.",
       error:"Не удалось загрузить песню. Проверь соединение и нажми кнопку ещё раз."}
 };
 
@@ -214,7 +214,7 @@ let lang = leer("lang") === "es" ? "es" : "ru";
 let quiere = false;       // la persona quiere que suene
 let actual = 0, sigue = 1, pos = null, cargando = false, fallo = false;
 
-// ---------- Programación en vivo: sale del reloj, así es la misma para todos ----------
+// ---------- Programación en vivo: sale del reloj ----------
 const VUELTA = TEMAS.reduce((s,t) => s + t.d, 0);
 function mezcla(n){
   let s = (n * 2654435761 + 77) >>> 0;
@@ -298,7 +298,7 @@ function pintar(){
   const rot = quiere ? (cargando ? v.cargando : v.pausa) : v.encender;
   $("rotulo").textContent = rot; $("play").setAttribute("aria-label", rot);
   $("ic-play").style.display = quiere ? "none" : ""; $("ic-pausa").style.display = quiere ? "" : "none";
-  $("aviso").textContent = fallo ? v.error : v.juntos;
+  $("aviso").textContent = fallo ? v.error : v.dedicado;
   $("lista").replaceChildren(...proximos(5).map(p => {
     const li = document.createElement("li"), h = document.createElement("time"), f = new Date(p.ms);
     h.textContent = String(f.getHours()).padStart(2,"0") + ":" + String(f.getMinutes()).padStart(2,"0");
