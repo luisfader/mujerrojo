@@ -99,6 +99,14 @@ footer{color:var(--suave);text-align:center;font-size:.95rem;padding:0 18px 36px
  .abajo{grid-template-columns:1.35fr 1fr;gap:72px}
 }
 @media(prefers-reduced-motion:reduce){.sonando .corazon .c{animation:none}}
+/* Ilustraciones originales: rotación continua e independiente del audio. */
+.rotativa{display:grid;isolation:isolate;overflow:hidden}
+.rotativa img{grid-area:1/1;opacity:0;transition:opacity 1.4s ease-in-out;pointer-events:none}
+.rotativa img.visible{opacity:1}
+.natalia.rotativa img{object-position:50% 42%}
+.luis.rotativa img{border-radius:0;object-position:50% 38%;aspect-ratio:3/4}
+@media(min-width:900px){.natalia.rotativa img{object-position:50% 45%}}
+@media(prefers-reduced-motion:reduce){.rotativa img{transition:none}}
 </style>
 </head>
 <body>
@@ -111,7 +119,7 @@ footer{color:var(--suave);text-align:center;font-size:.95rem;padding:0 18px 36px
 
   <main>
     <div class="arriba">
-      <figure class="natalia"><img src="img/natalia.jpg" width="891" height="946" alt="Natalia, de vestido rojo, lee un diccionario español-ruso en un sillón"></figure>
+      <figure class="natalia rotativa" id="galeria-principal"><img class="visible" src="img/natalia.jpg" width="891" height="946" alt="Natalia, de vestido rojo, lee un diccionario español-ruso en un sillón"></figure>
       <div class="lado">
         <h1 class="manuscrita" data-i="titulo">La mujer de rojo</h1>
         <p class="bajada" data-i="bajada">El rojo del traje contra la nieve, el calor del samovar y las rosas que florecen en el invierno.</p>
@@ -145,7 +153,7 @@ footer{color:var(--suave);text-align:center;font-size:.95rem;padding:0 18px 36px
         <h2 class="manuscrita" data-i="canciones">Lo que viene</h2>
         <ol id="lista"></ol>
       </section>
-      <figure class="luis"><img src="img/luis.jpg" width="600" height="1010" loading="lazy" alt="Luis, de camisa negra, frente a una pared rosada"></figure>
+      <figure class="luis rotativa" id="galeria-secundaria"><img class="visible" src="img/luis.jpg" width="600" height="1010" loading="lazy" alt="Luis, de camisa negra, frente a una pared rosada"></figure>
     </div>
 
     <section class="historia">
@@ -306,14 +314,79 @@ function pintar(){
   }));
   tiempo();
 }
+const ILUSTRACIONES = [
+  {
+    "f": "img/galeria/01-te-samovar.webp",
+    "es": "Natali toma té junto al samovar",
+    "ru": "Наталья пьёт чай у самовара"
+  },
+  {
+    "f": "img/galeria/03-diccionario.webp",
+    "es": "Natali estudia el diccionario con una taza de té",
+    "ru": "Наталья изучает словарь за чашкой чая"
+  },
+  {
+    "f": "img/galeria/04-te-juntos.webp",
+    "es": "Natali y Luis comparten el té",
+    "ru": "Наталья и Луис пьют чай вместе"
+  },
+  {
+    "f": "img/galeria/05-esfera.webp",
+    "es": "La esfera de cristal y la luz dorada",
+    "ru": "Стеклянная сфера и золотой свет"
+  },
+  {
+    "f": "img/galeria/10-lectura-te.webp",
+    "es": "Natali lee y toma té",
+    "ru": "Наталья читает и пьёт чай"
+  },
+  {
+    "f": "img/galeria/12-amanecer.webp",
+    "es": "Natali y Luis toman té al amanecer",
+    "ru": "Наталья и Луис пьют чай на рассвете"
+  }
+];
+const INTERVALO_GALERIA = 20000;
+const galerias = ["galeria-principal","galeria-secundaria"].map((id,n) => {
+  const figura = $(id), primero = figura.querySelector("img"), segundo = document.createElement("img");
+  segundo.alt = ""; segundo.setAttribute("aria-hidden","true"); segundo.decoding="async";
+  segundo.width=primero.width; segundo.height=primero.height; figura.append(segundo);
+  return {capas:[primero,segundo], activa:0, desplazamiento:n*Math.ceil(ILUSTRACIONES.length/2), indice:-1, solicitud:0};
+});
+function traducirGaleria(){
+  galerias.forEach(g => {
+    g.capas[g.activa].alt = g.indice < 0 ?
+      (g.desplazamiento ? (lang==="ru"?"Луис в чёрной рубашке у бирюзовой стены":"Luis de camisa negra junto a una pared turquesa") :
+      (lang==="ru"?"Наталья в красном платье читает словарь":"Natali de vestido rojo leyendo un diccionario")) :
+      ILUSTRACIONES[g.indice][lang];
+  });
+}
+function mostrarIlustracion(g, i){
+  const indice=(i+g.desplazamiento)%ILUSTRACIONES.length, token=++g.solicitud;
+  if(g.indice===indice) return;
+  const activa=g.capas[g.activa], siguiente=g.capas[1-g.activa], item=ILUSTRACIONES[indice];
+  const previa=new Image(); previa.decoding="async";
+  previa.onload=() => {
+    if(token!==g.solicitud) return;
+    siguiente.src=item.f;
+    siguiente.alt=item[lang]; siguiente.removeAttribute("aria-hidden");
+    siguiente.classList.add("visible");
+    activa.classList.remove("visible"); activa.alt=""; activa.setAttribute("aria-hidden","true");
+    g.activa=1-g.activa; g.indice=indice;
+  };
+  previa.src=item.f;
+}
+let turnoIlustracion=0;
+function rotarGaleria(){galerias.forEach(g=>mostrarIlustracion(g,turnoIlustracion));turnoIlustracion=(turnoIlustracion+1)%ILUSTRACIONES.length;}
+
+
 function idioma(l){
   lang = l; document.documentElement.lang = l;
   const T = l === "ru" ? RU : ES;
   document.querySelectorAll("[data-i]").forEach(e => e.textContent = T[e.dataset.i]);
   document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
   document.title = l === "ru" ? "Радио «Женщина в красном»" : "La Mujer de Rojo Radio";
-  document.querySelector(".natalia img").alt = l === "ru" ? "Наталья в красном платье читает испано-русский словарь в кресле" : "Natalia, de vestido rojo, lee un diccionario español-ruso en un sillón";
-  document.querySelector(".luis img").alt = l === "ru" ? "Луис в чёрной рубашке у розовой стены" : "Luis, de camisa negra, frente a una pared rosada";
+  traducirGaleria();
   if (quiere) sesion();
   pintar();
 }
@@ -326,6 +399,8 @@ pintaVol();
 { const v = enVivo(); actual = v.i; sigue = v.sig }
 idioma(lang);
 setInterval(tiempo, 500);
+rotarGaleria();
+setInterval(rotarGaleria, INTERVALO_GALERIA);
 
 // ---------- Pétalos: unos pocos siempre, más cuando suena la música ----------
 (() => {
